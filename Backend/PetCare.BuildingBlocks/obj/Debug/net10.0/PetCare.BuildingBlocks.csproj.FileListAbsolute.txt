@@ -10,3 +10,4 @@ D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.BuildingBlocks\obj\
 D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.BuildingBlocks\obj\Debug\net10.0\refint\PetCare.BuildingBlocks.dll
 D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.BuildingBlocks\obj\Debug\net10.0\PetCare.BuildingBlocks.pdb
 D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.BuildingBlocks\obj\Debug\net10.0\ref\PetCare.BuildingBlocks.dll
+D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.BuildingBlocks\obj\Debug\net10.0\PetCare.BuildingBlocks.csproj.AssemblyReference.cache

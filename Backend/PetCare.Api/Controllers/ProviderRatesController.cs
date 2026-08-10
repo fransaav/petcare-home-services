@@ -2,14 +2,9 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authorization;
 using System.Security.Claims;
-using PetCare.Modules.Identity.Domain;
-using PetCare.Modules.Pets.Domain;
 using PetCare.Modules.Providers.Domain;
-using PetCare.Modules.Services.Domain;
-using PetCare.Modules.Booking.Domain;
-using PetCare.Modules.Billing.Domain;
-using PetCare.Modules.Promotions.Domain;
-using PetCare.Infrastructure.Data;
+using PetCare.Modules.Providers.Infrastructure;
+using PetCare.BuildingBlocks.Enums;
 
 namespace PetCare.Api.Controllers;
 
@@ -18,9 +13,9 @@ namespace PetCare.Api.Controllers;
 [Route("api/[controller]")]
 public class ProviderRatesController : ControllerBase
 {
-    private readonly PetCareDbContext _context;
+    private readonly ProvidersModuleDbContext _context;
 
-    public ProviderRatesController(PetCareDbContext context)
+    public ProviderRatesController(ProvidersModuleDbContext context)
     {
         _context = context;
     }
@@ -69,4 +64,3 @@ public class ProviderServiceRateDto
     public ServiceType ServiceType { get; set; }
     public decimal Rate { get; set; }
 }
-

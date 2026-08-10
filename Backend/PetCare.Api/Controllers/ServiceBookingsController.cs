@@ -2,16 +2,15 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authorization;
 using System.Security.Claims;
-using PetCare.Api.DTOs;
-using PetCare.Modules.Identity.Domain;
-using PetCare.Modules.Pets.Domain;
-using PetCare.Modules.Providers.Domain;
-using PetCare.Modules.Services.Domain;
+using PetCare.Modules.Booking.Application.DTOs;
 using PetCare.Modules.Booking.Domain;
-using PetCare.Modules.Billing.Domain;
 using PetCare.Modules.Promotions.Domain;
 using PetCare.Core.Interfaces;
-using PetCare.Infrastructure.Data;
+using PetCare.Modules.Booking.Infrastructure;
+using PetCare.Modules.Billing.Infrastructure;
+using PetCare.Modules.Providers.Infrastructure;
+using PetCare.Modules.Promotions.Infrastructure;
+using PetCare.BuildingBlocks.Enums;
 
 namespace PetCare.Api.Controllers;
 
@@ -20,12 +19,23 @@ namespace PetCare.Api.Controllers;
 [Route("api/[controller]")]
 public class ServiceBookingsController : ControllerBase
 {
-    private readonly PetCareDbContext _context;
+    private readonly BookingModuleDbContext _bookingContext;
+    private readonly BillingModuleDbContext _billingContext;
+    private readonly ProvidersModuleDbContext _providersContext;
+    private readonly PromotionsModuleDbContext _promotionsContext;
     private readonly INotificationService _notificationService;
 
-    public ServiceBookingsController(PetCareDbContext context, INotificationService notificationService)
+    public ServiceBookingsController(
+        BookingModuleDbContext bookingContext, 
+        BillingModuleDbContext billingContext,
+        ProvidersModuleDbContext providersContext,
+        PromotionsModuleDbContext promotionsContext,
+        INotificationService notificationService)
     {
-        _context = context;
+        _bookingContext = bookingContext;
+        _billingContext = billingContext;
+        _providersContext = providersContext;
+        _promotionsContext = promotionsContext;
         _notificationService = notificationService;
     }
 
@@ -35,7 +45,7 @@ public class ServiceBookingsController : ControllerBase
         var currentUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
         bool isProvider = User.IsInRole("Proveedor");
 
-        IQueryable<ServiceBooking> query = _context.ServiceBookings;
+        IQueryable<ServiceBooking> query = _bookingContext.ServiceBookings;
 
         if (isProvider)
         {
@@ -47,6 +57,12 @@ public class ServiceBookingsController : ControllerBase
         }
 
         var bookings = await query.ToListAsync();
+        
+        var bookingIds = bookings.Select(b => b.Id).ToList();
+        var payments = await _billingContext.Payments
+            .Where(p => bookingIds.Contains(p.ServiceBookingId))
+            .ToListAsync();
+
         var response = bookings.Select(b => new ServiceBookingResponseDto
         {
             Id = b.Id,
@@ -65,7 +81,7 @@ public class ServiceBookingsController : ControllerBase
             PetId = b.PetId,
             OwnerId = b.OwnerId,
             ProviderId = b.ProviderId,
-            PaymentStatus = _context.Payments
+            PaymentStatus = payments
                 .Where(p => p.ServiceBookingId == b.Id)
                 .OrderByDescending(p => p.Date)
                 .Select(p => p.Status)
@@ -78,7 +94,7 @@ public class ServiceBookingsController : ControllerBase
     [HttpGet("{id}")]
     public async Task<ActionResult<ServiceBookingResponseDto>> GetServiceBooking(int id)
     {
-        var b = await _context.ServiceBookings.FindAsync(id);
+        var b = await _bookingContext.ServiceBookings.FindAsync(id);
 
         if (b == null)
         {
@@ -103,7 +119,7 @@ public class ServiceBookingsController : ControllerBase
             PetId = b.PetId,
             OwnerId = b.OwnerId,
             ProviderId = b.ProviderId,
-            PaymentStatus = await _context.Payments
+            PaymentStatus = await _billingContext.Payments
                 .Where(p => p.ServiceBookingId == b.Id)
                 .OrderByDescending(p => p.Date)
                 .Select(p => p.Status)
@@ -121,9 +137,8 @@ public class ServiceBookingsController : ControllerBase
             return BadRequest("ProviderId is required to verify availability.");
         }
 
-        // 1. Check if provider works on this day and time
         var dayOfWeek = dto.BookingDate.DayOfWeek;
-        var schedule = await _context.ProviderSchedules
+        var schedule = await _providersContext.ProviderSchedules
             .FirstOrDefaultAsync(s => s.ProviderId == dto.ProviderId && s.DayOfWeek == dayOfWeek);
 
         if (schedule == null)
@@ -139,8 +154,7 @@ public class ServiceBookingsController : ControllerBase
             return BadRequest($"Provider working hours are from {schedule.StartTime} to {schedule.EndTime}.");
         }
 
-        // 2. Check for overlapping bookings
-        var hasOverlap = await _context.ServiceBookings
+        var hasOverlap = await _bookingContext.ServiceBookings
             .AnyAsync(b => b.ProviderId == dto.ProviderId &&
                            b.Status != BookingStatus.Cancelled &&
                            b.Status != BookingStatus.Rejected &&
@@ -152,8 +166,7 @@ public class ServiceBookingsController : ControllerBase
             return Conflict("The provider is already booked for the requested time slot.");
         }
 
-        // 3. Fetch Provider's Service Rate
-        var providerRate = await _context.ProviderServiceRates
+        var providerRate = await _providersContext.ProviderServiceRates
             .FirstOrDefaultAsync(r => r.ProviderId == dto.ProviderId && r.ServiceType == dto.Type);
 
         if (providerRate == null)
@@ -163,14 +176,13 @@ public class ServiceBookingsController : ControllerBase
 
         decimal basePrice = providerRate.Rate;
 
-        // 4. Process Promotion
         Promotion? appliedPromotion = null;
         decimal finalPrice = basePrice;
 
         if (!string.IsNullOrEmpty(dto.PromotionCode))
         {
             var now = DateTime.UtcNow;
-            appliedPromotion = await _context.Promotions
+            appliedPromotion = await _promotionsContext.Promotions
                 .FirstOrDefaultAsync(p => p.Code == dto.PromotionCode && p.IsActive && p.StartDate <= now && p.EndDate >= now);
 
             if (appliedPromotion == null)
@@ -178,14 +190,12 @@ public class ServiceBookingsController : ControllerBase
                 return BadRequest("Invalid or expired promotion code.");
             }
 
-            // Verify local scope
             if (!string.IsNullOrEmpty(appliedPromotion.City) && 
                 !appliedPromotion.City.Equals(dto.City, StringComparison.OrdinalIgnoreCase))
             {
                 return BadRequest($"This promotion is only valid for {appliedPromotion.City}.");
             }
 
-            // Apply discount
             finalPrice = basePrice - (basePrice * (appliedPromotion.DiscountPercentage / 100));
         }
 
@@ -206,15 +216,14 @@ public class ServiceBookingsController : ControllerBase
             OwnerId = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? string.Empty,
             ProviderId = dto.ProviderId,
             PromotionId = appliedPromotion?.Id,
-            Status = BookingStatus.Pending // Default status
+            Status = BookingStatus.Pending
         };
 
-        _context.ServiceBookings.Add(booking);
-        await _context.SaveChangesAsync();
+        _bookingContext.ServiceBookings.Add(booking);
+        await _bookingContext.SaveChangesAsync();
 
-        // Send a synchronous confirmation notification (Option 1)
         await _notificationService.SendNotificationAsync(
-            to: booking.OwnerId, // Dynamically set from Claims
+            to: booking.OwnerId,
             subject: "Your PetCare Booking is Confirmed!",
             body: $"Your booking for {booking.Type} on {booking.BookingDate} has been created successfully."
         );
@@ -251,7 +260,7 @@ public class ServiceBookingsController : ControllerBase
             return BadRequest();
         }
 
-        var booking = await _context.ServiceBookings.FindAsync(id);
+        var booking = await _bookingContext.ServiceBookings.FindAsync(id);
         if (booking == null)
         {
             return NotFound();
@@ -265,9 +274,8 @@ public class ServiceBookingsController : ControllerBase
 
         try
         {
-            await _context.SaveChangesAsync();
+            await _bookingContext.SaveChangesAsync();
 
-            // Send notification about status update
             await _notificationService.SendNotificationAsync(
                 to: booking.OwnerId,
                 subject: $"Your PetCare Booking Status Updated to {booking.Status}",
@@ -292,21 +300,20 @@ public class ServiceBookingsController : ControllerBase
     [HttpDelete("{id}")]
     public async Task<IActionResult> DeleteServiceBooking(int id)
     {
-        var booking = await _context.ServiceBookings.FindAsync(id);
+        var booking = await _bookingContext.ServiceBookings.FindAsync(id);
         if (booking == null)
         {
             return NotFound();
         }
 
-        _context.ServiceBookings.Remove(booking);
-        await _context.SaveChangesAsync();
+        _bookingContext.ServiceBookings.Remove(booking);
+        await _bookingContext.SaveChangesAsync();
 
         return NoContent();
     }
 
     private bool ServiceBookingExists(int id)
     {
-        return _context.ServiceBookings.Any(e => e.Id == id);
+        return _bookingContext.ServiceBookings.Any(e => e.Id == id);
     }
 }
-

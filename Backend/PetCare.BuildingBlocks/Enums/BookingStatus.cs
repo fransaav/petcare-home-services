@@ -1,4 +1,4 @@
-namespace PetCare.Modules.Booking.Domain;
+namespace PetCare.BuildingBlocks.Enums;
 
 public enum BookingStatus
 {

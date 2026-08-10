@@ -1,14 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using PetCare.Modules.Identity.Domain;
-using PetCare.Modules.Pets.Domain;
-using PetCare.Modules.Providers.Domain;
-using PetCare.Modules.Services.Domain;
-using PetCare.Modules.Booking.Domain;
-using PetCare.Modules.Billing.Domain;
 using PetCare.Modules.Promotions.Domain;
-using PetCare.Infrastructure.Data;
-
+using PetCare.Modules.Promotions.Infrastructure;
 using Microsoft.AspNetCore.Authorization;
 using System.Security.Claims;
 
@@ -19,9 +12,9 @@ namespace PetCare.Api.Controllers;
 [Route("api/[controller]")]
 public class PromotionsController : ControllerBase
 {
-    private readonly PetCareDbContext _context;
+    private readonly PromotionsModuleDbContext _context;
 
-    public PromotionsController(PetCareDbContext context)
+    public PromotionsController(PromotionsModuleDbContext context)
     {
         _context = context;
     }
@@ -41,4 +34,3 @@ public class PromotionsController : ControllerBase
         return Ok(await _context.Promotions.ToListAsync());
     }
 }
-

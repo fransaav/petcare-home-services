@@ -1,7 +1,7 @@
 using System;
 
 namespace PetCare.Modules.Booking.Domain;
-
+using PetCare.BuildingBlocks.Enums;
 public class ServiceBooking
 {
     public int Id { get; set; }

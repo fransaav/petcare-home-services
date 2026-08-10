@@ -4,3 +4,13 @@ D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.Modules\Providers\o
 D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.Modules\Providers\obj\Debug\net10.0\PetCare.Modules.Providers.AssemblyInfo.cs
 D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.Modules\Providers\obj\Debug\net10.0\PetCare.Modules.Providers.csproj.CoreCompileInputs.cache
 D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.Modules\Providers\obj\Debug\net10.0\PetCare.Modules.Providers.sourcelink.json
+D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.Modules\Providers\bin\Debug\net10.0\PetCare.Modules.Providers.deps.json
+D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.Modules\Providers\bin\Debug\net10.0\PetCare.Modules.Providers.dll
+D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.Modules\Providers\bin\Debug\net10.0\PetCare.Modules.Providers.pdb
+D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.Modules\Providers\bin\Debug\net10.0\PetCare.BuildingBlocks.dll
+D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.Modules\Providers\bin\Debug\net10.0\PetCare.BuildingBlocks.pdb
+D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.Modules\Providers\obj\Debug\net10.0\PetCare..D31852DD.Up2Date
+D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.Modules\Providers\obj\Debug\net10.0\PetCare.Modules.Providers.dll
+D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.Modules\Providers\obj\Debug\net10.0\refint\PetCare.Modules.Providers.dll
+D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.Modules\Providers\obj\Debug\net10.0\PetCare.Modules.Providers.pdb
+D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.Modules\Providers\obj\Debug\net10.0\ref\PetCare.Modules.Providers.dll

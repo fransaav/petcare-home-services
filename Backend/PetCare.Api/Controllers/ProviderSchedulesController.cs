@@ -2,14 +2,11 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authorization;
 using System.Security.Claims;
-using PetCare.Modules.Identity.Domain;
-using PetCare.Modules.Pets.Domain;
 using PetCare.Modules.Providers.Domain;
-using PetCare.Modules.Services.Domain;
-using PetCare.Modules.Booking.Domain;
-using PetCare.Modules.Billing.Domain;
-using PetCare.Modules.Promotions.Domain;
-using PetCare.Infrastructure.Data;
+using PetCare.Modules.Providers.Infrastructure;
+using PetCare.Modules.Booking.Infrastructure;
+using PetCare.Modules.Identity.Infrastructure;
+using PetCare.BuildingBlocks.Enums;
 
 namespace PetCare.Api.Controllers;
 
@@ -18,11 +15,15 @@ namespace PetCare.Api.Controllers;
 [Route("api/[controller]")]
 public class ProviderSchedulesController : ControllerBase
 {
-    private readonly PetCareDbContext _context;
+    private readonly ProvidersModuleDbContext _providersContext;
+    private readonly BookingModuleDbContext _bookingContext;
+    private readonly IdentityModuleDbContext _identityContext;
 
-    public ProviderSchedulesController(PetCareDbContext context)
+    public ProviderSchedulesController(ProvidersModuleDbContext providersContext, BookingModuleDbContext bookingContext, IdentityModuleDbContext identityContext)
     {
-        _context = context;
+        _providersContext = providersContext;
+        _bookingContext = bookingContext;
+        _identityContext = identityContext;
     }
 
     [Authorize(Roles = "Proveedor")]
@@ -35,7 +36,7 @@ public class ProviderSchedulesController : ControllerBase
             return Unauthorized();
         }
         
-        var existingSchedule = await _context.ProviderSchedules
+        var existingSchedule = await _providersContext.ProviderSchedules
             .FirstOrDefaultAsync(s => s.ProviderId == providerId && s.DayOfWeek == schedule.DayOfWeek);
 
         if (existingSchedule != null)
@@ -44,28 +45,29 @@ public class ProviderSchedulesController : ControllerBase
         }
         
         schedule.ProviderId = providerId;
-        _context.ProviderSchedules.Add(schedule);
-        await _context.SaveChangesAsync();
+        _providersContext.ProviderSchedules.Add(schedule);
+        await _providersContext.SaveChangesAsync();
         return Ok(schedule);
     }
 
     [HttpGet]
     public async Task<IActionResult> GetSchedules()
     {
-        var schedules = await _context.ProviderSchedules
-            .Include(s => s.Provider)
-            .Select(s => new
-            {
-                s.Id,
-                s.DayOfWeek,
-                s.StartTime,
-                s.EndTime,
-                s.ProviderId,
-                ProviderName = s.Provider != null ? $"{s.Provider.FirstName} {s.Provider.LastName}" : "Desconocido"
-            })
-            .ToListAsync();
+        var schedules = await _providersContext.ProviderSchedules.ToListAsync();
+        var providerIds = schedules.Select(s => s.ProviderId).Distinct().ToList();
+        var providers = await _identityContext.Users.Where(u => providerIds.Contains(u.Id)).ToDictionaryAsync(u => u.Id, u => $"{u.FirstName} {u.LastName}");
             
-        return Ok(schedules);
+        var result = schedules.Select(s => new
+        {
+            s.Id,
+            s.DayOfWeek,
+            s.StartTime,
+            s.EndTime,
+            s.ProviderId,
+            ProviderName = providers.TryGetValue(s.ProviderId, out var name) ? name : "Desconocido"
+        });
+            
+        return Ok(result);
     }
 
     [HttpGet("{providerId}/available-slots")]
@@ -74,7 +76,7 @@ public class ProviderSchedulesController : ControllerBase
         if (string.IsNullOrEmpty(providerId)) return BadRequest("ProviderId is required.");
 
         var dayOfWeek = date.DayOfWeek;
-        var schedule = await _context.ProviderSchedules
+        var schedule = await _providersContext.ProviderSchedules
             .FirstOrDefaultAsync(s => s.ProviderId == providerId && s.DayOfWeek == dayOfWeek);
 
         if (schedule == null)
@@ -86,7 +88,7 @@ public class ProviderSchedulesController : ControllerBase
         var startOfDay = date.Date;
         var endOfDay = date.Date.AddDays(1);
         
-        var existingBookings = await _context.ServiceBookings
+        var existingBookings = await _bookingContext.ServiceBookings
             .Where(b => b.ProviderId == providerId &&
                         b.Status != BookingStatus.Cancelled &&
                         b.Status != BookingStatus.Rejected &&
@@ -116,4 +118,3 @@ public class ProviderSchedulesController : ControllerBase
         return Ok(availableSlots);
     }
 }
-

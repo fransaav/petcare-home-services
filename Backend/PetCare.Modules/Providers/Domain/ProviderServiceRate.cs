@@ -1,5 +1,5 @@
 namespace PetCare.Modules.Providers.Domain;
-
+using PetCare.BuildingBlocks.Enums;
 public class ProviderServiceRate
 {
     public int Id { get; set; }

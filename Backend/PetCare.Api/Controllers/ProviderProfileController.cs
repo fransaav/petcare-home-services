@@ -2,12 +2,6 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using PetCare.Modules.Identity.Domain;
-using PetCare.Modules.Pets.Domain;
-using PetCare.Modules.Providers.Domain;
-using PetCare.Modules.Services.Domain;
-using PetCare.Modules.Booking.Domain;
-using PetCare.Modules.Billing.Domain;
-using PetCare.Modules.Promotions.Domain;
 using System.Security.Claims;
 
 namespace PetCare.Api.Controllers;
@@ -65,4 +59,3 @@ public class UpdateProfileRequest
     public string? ProviderType { get; set; }
     public string? City { get; set; }
 }
-

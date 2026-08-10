@@ -1,4 +1,4 @@
-namespace PetCare.Modules.Services.Domain;
+namespace PetCare.BuildingBlocks.Enums;
 
 public enum ServiceType
 {

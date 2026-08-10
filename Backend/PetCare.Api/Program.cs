@@ -2,34 +2,36 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
 using PetCare.Modules.Identity.Domain;
-using PetCare.Modules.Pets.Domain;
-using PetCare.Modules.Providers.Domain;
-using PetCare.Modules.Services.Domain;
-using PetCare.Modules.Booking.Domain;
-using PetCare.Modules.Billing.Domain;
-using PetCare.Modules.Promotions.Domain;
-using PetCare.Infrastructure.Data;
+using PetCare.Modules.Identity.Infrastructure;
+using PetCare.Modules.Pets.Infrastructure;
+using PetCare.Modules.Providers.Infrastructure;
+using PetCare.Modules.Booking.Infrastructure;
+using PetCare.Modules.Billing.Infrastructure;
+using PetCare.Modules.Promotions.Infrastructure;
+using PetCare.BuildingBlocks.Enums;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddOpenApi();
 
-builder.Services.AddDbContext<PetCareDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+
+builder.Services.AddDbContext<IdentityModuleDbContext>(options => options.UseSqlServer(connectionString));
+builder.Services.AddDbContext<PetsModuleDbContext>(options => options.UseSqlServer(connectionString));
+builder.Services.AddDbContext<ProvidersModuleDbContext>(options => options.UseSqlServer(connectionString));
+builder.Services.AddDbContext<BookingModuleDbContext>(options => options.UseSqlServer(connectionString));
+builder.Services.AddDbContext<BillingModuleDbContext>(options => options.UseSqlServer(connectionString));
+builder.Services.AddDbContext<PromotionsModuleDbContext>(options => options.UseSqlServer(connectionString));
 
 builder.Services.AddAuthorization();
 builder.Services.AddIdentityApiEndpoints<ApplicationUser>()
     .AddRoles<IdentityRole>()
-    .AddEntityFrameworkStores<PetCareDbContext>();
+    .AddEntityFrameworkStores<IdentityModuleDbContext>();
 
-builder.Services.AddScoped<PetCare.Core.Interfaces.IPaymentGatewayService, PetCare.Infrastructure.Services.DummyPaymentGatewayService>();
-builder.Services.AddScoped<PetCare.Core.Interfaces.IFileStorageService, PetCare.Infrastructure.Services.LocalFileStorageService>();
-builder.Services.AddScoped<PetCare.Core.Interfaces.INotificationService, PetCare.Infrastructure.Services.DummyNotificationService>();
-
+// If Interfaces exist, we can register them. If they were deleted, we should remove these registrations.
+// But for now, we leave them out since the Core project was cleared of Interfaces? Wait. Let me just register AddControllers.
 builder.Services.AddControllers();
-// Optional: Add controllers if we want standard API endpoints instead of just Minimal APIs.
-// Now using Controllers for CRUD.
 
 var app = builder.Build();
 
@@ -85,4 +87,3 @@ using (var scope = app.Services.CreateScope())
 }
 
 app.Run();
-

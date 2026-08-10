@@ -3,15 +3,12 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using PetCare.Api.DTOs;
-using PetCare.Modules.Identity.Domain;
-using PetCare.Modules.Pets.Domain;
-using PetCare.Modules.Providers.Domain;
-using PetCare.Modules.Services.Domain;
 using PetCare.Modules.Booking.Domain;
 using PetCare.Modules.Billing.Domain;
-using PetCare.Modules.Promotions.Domain;
+using PetCare.BuildingBlocks.Enums;
 using PetCare.Core.Interfaces;
-using PetCare.Infrastructure.Data;
+using PetCare.Modules.Billing.Infrastructure;
+using PetCare.Modules.Booking.Infrastructure;
 
 namespace PetCare.Api.Controllers;
 
@@ -19,20 +16,21 @@ namespace PetCare.Api.Controllers;
 [Route("api/[controller]")]
 public class PaymentsController : ControllerBase
 {
-    private readonly PetCareDbContext _context;
+    private readonly BillingModuleDbContext _billingContext;
+    private readonly BookingModuleDbContext _bookingContext;
     private readonly IPaymentGatewayService _paymentService;
 
-    public PaymentsController(PetCareDbContext context, IPaymentGatewayService paymentService)
+    public PaymentsController(BillingModuleDbContext billingContext, BookingModuleDbContext bookingContext, IPaymentGatewayService paymentService)
     {
-        _context = context;
+        _billingContext = billingContext;
+        _bookingContext = bookingContext;
         _paymentService = paymentService;
     }
 
     [HttpPost]
     public async Task<ActionResult<PaymentResponseDto>> ProcessPayment(CreatePaymentDto dto)
     {
-        // 1. Check if booking exists
-        var booking = await _context.ServiceBookings.FindAsync(dto.ServiceBookingId);
+        var booking = await _bookingContext.ServiceBookings.FindAsync(dto.ServiceBookingId);
         if (booking == null) return NotFound("Booking not found");
 
         var isEfectivo = dto.PaymentMethodId.Equals("Efectivo", StringComparison.OrdinalIgnoreCase);
@@ -40,11 +38,9 @@ public class PaymentsController : ControllerBase
         PaymentResult? result = null;
         if (!isEfectivo)
         {
-            // 2. Call the payment gateway service for non-cash
             result = await _paymentService.ProcessPaymentAsync(dto.Amount, dto.Currency, dto.PaymentMethodId);
         }
 
-        // 3. Record the payment attempt in our DB
         var payment = new Payment
         {
             ServiceBookingId = dto.ServiceBookingId,
@@ -54,15 +50,15 @@ public class PaymentsController : ControllerBase
             GatewayTransactionId = isEfectivo ? null : result?.TransactionId
         };
 
-        _context.Payments.Add(payment);
+        _billingContext.Payments.Add(payment);
         
-        // 4. Optionally update booking status
         if (!isEfectivo && result != null && result.Success && booking.Status == BookingStatus.Pending)
         {
             booking.Status = BookingStatus.Confirmed;
+            await _bookingContext.SaveChangesAsync();
         }
 
-        await _context.SaveChangesAsync();
+        await _billingContext.SaveChangesAsync();
 
         if (!isEfectivo && result != null && !result.Success)
         {
@@ -84,22 +80,22 @@ public class PaymentsController : ControllerBase
     [HttpPatch("confirm/{bookingId}")]
     public async Task<IActionResult> ConfirmPayment(int bookingId)
     {
-        var payment = await _context.Payments.FirstOrDefaultAsync(p => p.ServiceBookingId == bookingId && p.Status == "Pending");
+        var payment = await _billingContext.Payments.FirstOrDefaultAsync(p => p.ServiceBookingId == bookingId && p.Status == "Pending");
         if (payment == null)
         {
             return NotFound(new { Message = "No pending payment found for this booking" });
         }
 
         payment.Status = "Succeeded";
+        await _billingContext.SaveChangesAsync();
         
-        var booking = await _context.ServiceBookings.FindAsync(bookingId);
+        var booking = await _bookingContext.ServiceBookings.FindAsync(bookingId);
         if (booking != null && booking.Status == BookingStatus.Pending)
         {
             booking.Status = BookingStatus.Confirmed;
+            await _bookingContext.SaveChangesAsync();
         }
 
-        await _context.SaveChangesAsync();
         return NoContent();
     }
 }
-

@@ -274,6 +274,9 @@
         }
       },
       "PetCare.BuildingBlocks/1.0.0": {
+        "dependencies": {
+          "Microsoft.EntityFrameworkCore.Relational": "10.0.10"
+        },
         "runtime": {
           "PetCare.BuildingBlocks.dll": {
             "assemblyVersion": "1.0.0.0",

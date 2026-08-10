@@ -12,6 +12,13 @@
           "Microsoft.EntityFrameworkCore.Design": "10.0.10",
           "PetCare.Core": "1.0.0",
           "PetCare.Infrastructure": "1.0.0",
+          "PetCare.Modules.Billing": "1.0.0",
+          "PetCare.Modules.Booking": "1.0.0",
+          "PetCare.Modules.Identity": "1.0.0",
+          "PetCare.Modules.Pets": "1.0.0",
+          "PetCare.Modules.Promotions": "1.0.0",
+          "PetCare.Modules.Providers": "1.0.0",
+          "PetCare.Modules.Services": "1.0.0",
           "Scalar.AspNetCore": "2.0.14"
         },
         "runtime": {
@@ -787,6 +794,17 @@
           }
         }
       },
+      "PetCare.BuildingBlocks/1.0.0": {
+        "dependencies": {
+          "Microsoft.EntityFrameworkCore.Relational": "10.0.10"
+        },
+        "runtime": {
+          "PetCare.BuildingBlocks.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
       "PetCare.Core/1.0.0": {
         "runtime": {
           "PetCare.Core.dll": {
@@ -803,6 +821,91 @@
         },
         "runtime": {
           "PetCare.Infrastructure.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "PetCare.Modules.Billing/1.0.0": {
+        "dependencies": {
+          "Microsoft.EntityFrameworkCore": "10.0.10",
+          "PetCare.BuildingBlocks": "1.0.0"
+        },
+        "runtime": {
+          "PetCare.Modules.Billing.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "PetCare.Modules.Booking/1.0.0": {
+        "dependencies": {
+          "Microsoft.EntityFrameworkCore": "10.0.10",
+          "PetCare.BuildingBlocks": "1.0.0"
+        },
+        "runtime": {
+          "PetCare.Modules.Booking.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "PetCare.Modules.Identity/1.0.0": {
+        "dependencies": {
+          "Microsoft.AspNetCore.Identity.EntityFrameworkCore": "10.0.10",
+          "Microsoft.EntityFrameworkCore": "10.0.10",
+          "PetCare.BuildingBlocks": "1.0.0"
+        },
+        "runtime": {
+          "PetCare.Modules.Identity.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "PetCare.Modules.Pets/1.0.0": {
+        "dependencies": {
+          "Microsoft.EntityFrameworkCore": "10.0.10",
+          "PetCare.BuildingBlocks": "1.0.0"
+        },
+        "runtime": {
+          "PetCare.Modules.Pets.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "PetCare.Modules.Promotions/1.0.0": {
+        "dependencies": {
+          "Microsoft.EntityFrameworkCore": "10.0.10",
+          "PetCare.BuildingBlocks": "1.0.0"
+        },
+        "runtime": {
+          "PetCare.Modules.Promotions.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "PetCare.Modules.Providers/1.0.0": {
+        "dependencies": {
+          "Microsoft.EntityFrameworkCore": "10.0.10",
+          "PetCare.BuildingBlocks": "1.0.0"
+        },
+        "runtime": {
+          "PetCare.Modules.Providers.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "PetCare.Modules.Services/1.0.0": {
+        "dependencies": {
+          "Microsoft.EntityFrameworkCore": "10.0.10",
+          "PetCare.BuildingBlocks": "1.0.0"
+        },
+        "runtime": {
+          "PetCare.Modules.Services.dll": {
             "assemblyVersion": "1.0.0.0",
             "fileVersion": "1.0.0.0"
           }
@@ -1145,12 +1248,52 @@
       "path": "system.security.cryptography.protecteddata/9.0.4",
       "hashPath": "system.security.cryptography.protecteddata.9.0.4.nupkg.sha512"
     },
+    "PetCare.BuildingBlocks/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
     "PetCare.Core/1.0.0": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
     },
     "PetCare.Infrastructure/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "PetCare.Modules.Billing/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "PetCare.Modules.Booking/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "PetCare.Modules.Identity/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "PetCare.Modules.Pets/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "PetCare.Modules.Promotions/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "PetCare.Modules.Providers/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "PetCare.Modules.Services/1.0.0": {
       "type": "project",
       "serviceable": false,
       "sha512": ""

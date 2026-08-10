@@ -4,15 +4,9 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Authorization;
 using System.Security.Claims;
 using PetCare.Api.DTOs;
-using PetCare.Modules.Identity.Domain;
 using PetCare.Modules.Pets.Domain;
-using PetCare.Modules.Providers.Domain;
-using PetCare.Modules.Services.Domain;
-using PetCare.Modules.Booking.Domain;
-using PetCare.Modules.Billing.Domain;
-using PetCare.Modules.Promotions.Domain;
+using PetCare.Modules.Pets.Infrastructure;
 using PetCare.Core.Interfaces;
-using PetCare.Infrastructure.Data;
 
 namespace PetCare.Api.Controllers;
 
@@ -21,10 +15,10 @@ namespace PetCare.Api.Controllers;
 [Route("api/[controller]")]
 public class PetsController : ControllerBase
 {
-    private readonly PetCareDbContext _context;
+    private readonly PetsModuleDbContext _context;
     private readonly IFileStorageService _fileStorageService;
 
-    public PetsController(PetCareDbContext context, IFileStorageService fileStorageService)
+    public PetsController(PetsModuleDbContext context, IFileStorageService fileStorageService)
     {
         _context = context;
         _fileStorageService = fileStorageService;
@@ -199,4 +193,3 @@ public class PetsController : ControllerBase
         return _context.Pets.Any(e => e.Id == id);
     }
 }
-

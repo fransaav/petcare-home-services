@@ -1,7 +1,8 @@
 using System;
-using PetCare.Core.Entities;
+using PetCare.Modules.Booking.Domain;
+using PetCare.BuildingBlocks.Enums;
 
-namespace PetCare.Api.DTOs;
+namespace PetCare.Modules.Booking.Application.DTOs;
 
 public class CreateServiceBookingDto
 {
