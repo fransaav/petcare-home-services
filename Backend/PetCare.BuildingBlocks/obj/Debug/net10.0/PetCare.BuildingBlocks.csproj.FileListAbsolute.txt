@@ -11,3 +11,16 @@ D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.BuildingBlocks\obj\
 D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.BuildingBlocks\obj\Debug\net10.0\PetCare.BuildingBlocks.pdb
 D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.BuildingBlocks\obj\Debug\net10.0\ref\PetCare.BuildingBlocks.dll
 D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.BuildingBlocks\obj\Debug\net10.0\PetCare.BuildingBlocks.csproj.AssemblyReference.cache
+C:\_Source\Franco\pet-care-services\Backend\PetCare.BuildingBlocks\bin\Debug\net10.0\PetCare.BuildingBlocks.deps.json
+C:\_Source\Franco\pet-care-services\Backend\PetCare.BuildingBlocks\bin\Debug\net10.0\PetCare.BuildingBlocks.dll
+C:\_Source\Franco\pet-care-services\Backend\PetCare.BuildingBlocks\bin\Debug\net10.0\PetCare.BuildingBlocks.pdb
+C:\_Source\Franco\pet-care-services\Backend\PetCare.BuildingBlocks\obj\Debug\net10.0\PetCare.BuildingBlocks.csproj.AssemblyReference.cache
+C:\_Source\Franco\pet-care-services\Backend\PetCare.BuildingBlocks\obj\Debug\net10.0\PetCare.BuildingBlocks.GeneratedMSBuildEditorConfig.editorconfig
+C:\_Source\Franco\pet-care-services\Backend\PetCare.BuildingBlocks\obj\Debug\net10.0\PetCare.BuildingBlocks.AssemblyInfoInputs.cache
+C:\_Source\Franco\pet-care-services\Backend\PetCare.BuildingBlocks\obj\Debug\net10.0\PetCare.BuildingBlocks.AssemblyInfo.cs
+C:\_Source\Franco\pet-care-services\Backend\PetCare.BuildingBlocks\obj\Debug\net10.0\PetCare.BuildingBlocks.csproj.CoreCompileInputs.cache
+C:\_Source\Franco\pet-care-services\Backend\PetCare.BuildingBlocks\obj\Debug\net10.0\PetCare.BuildingBlocks.sourcelink.json
+C:\_Source\Franco\pet-care-services\Backend\PetCare.BuildingBlocks\obj\Debug\net10.0\PetCare.BuildingBlocks.dll
+C:\_Source\Franco\pet-care-services\Backend\PetCare.BuildingBlocks\obj\Debug\net10.0\refint\PetCare.BuildingBlocks.dll
+C:\_Source\Franco\pet-care-services\Backend\PetCare.BuildingBlocks\obj\Debug\net10.0\PetCare.BuildingBlocks.pdb
+C:\_Source\Franco\pet-care-services\Backend\PetCare.BuildingBlocks\obj\Debug\net10.0\ref\PetCare.BuildingBlocks.dll

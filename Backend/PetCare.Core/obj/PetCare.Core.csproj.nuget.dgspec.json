@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Core\\PetCare.Core.csproj": {}
+    "C:\\_Source\\Franco\\pet-care-services\\Backend\\PetCare.Core\\PetCare.Core.csproj": {}
   },
   "projects": {
-    "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Core\\PetCare.Core.csproj": {
+    "C:\\_Source\\Franco\\pet-care-services\\Backend\\PetCare.Core\\PetCare.Core.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Core\\PetCare.Core.csproj",
+        "projectUniqueName": "C:\\_Source\\Franco\\pet-care-services\\Backend\\PetCare.Core\\PetCare.Core.csproj",
         "projectName": "PetCare.Core",
-        "projectPath": "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Core\\PetCare.Core.csproj",
-        "packagesPath": "C:\\Users\\Franco\\.nuget\\packages\\",
-        "outputPath": "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Core\\obj\\",
+        "projectPath": "C:\\_Source\\Franco\\pet-care-services\\Backend\\PetCare.Core\\PetCare.Core.csproj",
+        "packagesPath": "C:\\Users\\franc\\.nuget\\packages\\",
+        "outputPath": "C:\\_Source\\Franco\\pet-care-services\\Backend\\PetCare.Core\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
-          "D:\\Programs\\Visual Studio\\Shared\\NuGetPackages"
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\Franco\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\franc\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],

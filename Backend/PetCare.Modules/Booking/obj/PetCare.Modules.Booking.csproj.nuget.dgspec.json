@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Modules\\Booking\\PetCare.Modules.Booking.csproj": {}
+    "C:\\_Source\\Franco\\pet-care-services\\Backend\\PetCare.Modules\\Booking\\PetCare.Modules.Booking.csproj": {}
   },
   "projects": {
-    "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.BuildingBlocks\\PetCare.BuildingBlocks.csproj": {
+    "C:\\_Source\\Franco\\pet-care-services\\Backend\\PetCare.BuildingBlocks\\PetCare.BuildingBlocks.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.BuildingBlocks\\PetCare.BuildingBlocks.csproj",
+        "projectUniqueName": "C:\\_Source\\Franco\\pet-care-services\\Backend\\PetCare.BuildingBlocks\\PetCare.BuildingBlocks.csproj",
         "projectName": "PetCare.BuildingBlocks",
-        "projectPath": "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.BuildingBlocks\\PetCare.BuildingBlocks.csproj",
-        "packagesPath": "C:\\Users\\Franco\\.nuget\\packages\\",
-        "outputPath": "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.BuildingBlocks\\obj\\",
+        "projectPath": "C:\\_Source\\Franco\\pet-care-services\\Backend\\PetCare.BuildingBlocks\\PetCare.BuildingBlocks.csproj",
+        "packagesPath": "C:\\Users\\franc\\.nuget\\packages\\",
+        "outputPath": "C:\\_Source\\Franco\\pet-care-services\\Backend\\PetCare.BuildingBlocks\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
-          "D:\\Programs\\Visual Studio\\Shared\\NuGetPackages"
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\Franco\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\franc\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -52,6 +52,10 @@
           "framework": "net10.0",
           "targetAlias": "net10.0",
           "dependencies": {
+            "MassTransit": {
+              "target": "Package",
+              "version": "[8.3.1, )"
+            },
             "Microsoft.EntityFrameworkCore.Relational": {
               "target": "Package",
               "version": "[10.0.10, )"
@@ -351,20 +355,20 @@
         }
       }
     },
-    "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Modules\\Booking\\PetCare.Modules.Booking.csproj": {
+    "C:\\_Source\\Franco\\pet-care-services\\Backend\\PetCare.Modules\\Booking\\PetCare.Modules.Booking.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Modules\\Booking\\PetCare.Modules.Booking.csproj",
+        "projectUniqueName": "C:\\_Source\\Franco\\pet-care-services\\Backend\\PetCare.Modules\\Booking\\PetCare.Modules.Booking.csproj",
         "projectName": "PetCare.Modules.Booking",
-        "projectPath": "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Modules\\Booking\\PetCare.Modules.Booking.csproj",
-        "packagesPath": "C:\\Users\\Franco\\.nuget\\packages\\",
-        "outputPath": "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Modules\\Booking\\obj\\",
+        "projectPath": "C:\\_Source\\Franco\\pet-care-services\\Backend\\PetCare.Modules\\Booking\\PetCare.Modules.Booking.csproj",
+        "packagesPath": "C:\\Users\\franc\\.nuget\\packages\\",
+        "outputPath": "C:\\_Source\\Franco\\pet-care-services\\Backend\\PetCare.Modules\\Booking\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
-          "D:\\Programs\\Visual Studio\\Shared\\NuGetPackages"
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\Franco\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\franc\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -380,8 +384,8 @@
             "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
-              "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.BuildingBlocks\\PetCare.BuildingBlocks.csproj": {
-                "projectPath": "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.BuildingBlocks\\PetCare.BuildingBlocks.csproj"
+              "C:\\_Source\\Franco\\pet-care-services\\Backend\\PetCare.BuildingBlocks\\PetCare.BuildingBlocks.csproj": {
+                "projectPath": "C:\\_Source\\Franco\\pet-care-services\\Backend\\PetCare.BuildingBlocks\\PetCare.BuildingBlocks.csproj"
               }
             }
           }

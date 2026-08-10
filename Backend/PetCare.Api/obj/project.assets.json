@@ -51,6 +51,52 @@
           }
         }
       },
+      "MassTransit/8.3.1": {
+        "type": "package",
+        "dependencies": {
+          "MassTransit.Abstractions": "8.3.1"
+        },
+        "compile": {
+          "lib/net8.0/MassTransit.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net8.0/MassTransit.dll": {
+            "related": ".xml"
+          }
+        }
+      },
+      "MassTransit.Abstractions/8.3.1": {
+        "type": "package",
+        "compile": {
+          "lib/net8.0/MassTransit.Abstractions.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net8.0/MassTransit.Abstractions.dll": {
+            "related": ".xml"
+          }
+        }
+      },
+      "MassTransit.RabbitMQ/8.3.1": {
+        "type": "package",
+        "dependencies": {
+          "MassTransit": "8.3.1",
+          "RabbitMQ.Client": "6.8.1"
+        },
+        "compile": {
+          "lib/net8.0/MassTransit.RabbitMqTransport.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net8.0/MassTransit.RabbitMqTransport.dll": {
+            "related": ".xml"
+          }
+        }
+      },
       "Microsoft.AspNetCore.Identity.EntityFrameworkCore/10.0.10": {
         "type": "package",
         "dependencies": {
@@ -854,6 +900,19 @@
           }
         }
       },
+      "RabbitMQ.Client/6.8.1": {
+        "type": "package",
+        "compile": {
+          "lib/netstandard2.0/RabbitMQ.Client.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/netstandard2.0/RabbitMQ.Client.dll": {
+            "related": ".xml"
+          }
+        }
+      },
       "Scalar.AspNetCore/2.0.14": {
         "type": "package",
         "compile": {
@@ -1106,6 +1165,7 @@
         "type": "project",
         "framework": ".NETCoreApp,Version=v10.0",
         "dependencies": {
+          "MassTransit": "8.3.1",
           "Microsoft.EntityFrameworkCore.Relational": "10.0.10"
         },
         "compile": {
@@ -1298,6 +1358,69 @@
         "lib/netstandard2.0/Humanizer.dll",
         "lib/netstandard2.0/Humanizer.xml",
         "logo.png"
+      ]
+    },
+    "MassTransit/8.3.1": {
+      "sha512": "FIwFSv3KbPCCtJ/lmLrjvOXViWHNIozewwtF3pknMPLczFdd2AgNxWMH/BXhO1HQhdStmiu72qEs/jxLIPXBKQ==",
+      "type": "package",
+      "path": "masstransit/8.3.1",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "NuGet.README.md",
+        "lib/net472/MassTransit.dll",
+        "lib/net472/MassTransit.xml",
+        "lib/net6.0/MassTransit.dll",
+        "lib/net6.0/MassTransit.xml",
+        "lib/net8.0/MassTransit.dll",
+        "lib/net8.0/MassTransit.xml",
+        "lib/netstandard2.0/MassTransit.dll",
+        "lib/netstandard2.0/MassTransit.xml",
+        "masstransit.8.3.1.nupkg.sha512",
+        "masstransit.nuspec",
+        "mt-logo-small.png"
+      ]
+    },
+    "MassTransit.Abstractions/8.3.1": {
+      "sha512": "gNZAYPaWOBnok6VGZEha3MJfhAhyDZ3LDE4RoYzAlNVEofygk8l5Ri8e1tncf46pNPfn4/pFJiwSkzBMaGkUiA==",
+      "type": "package",
+      "path": "masstransit.abstractions/8.3.1",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "NuGet.README.md",
+        "lib/net472/MassTransit.Abstractions.dll",
+        "lib/net472/MassTransit.Abstractions.xml",
+        "lib/net6.0/MassTransit.Abstractions.dll",
+        "lib/net6.0/MassTransit.Abstractions.xml",
+        "lib/net8.0/MassTransit.Abstractions.dll",
+        "lib/net8.0/MassTransit.Abstractions.xml",
+        "lib/netstandard2.0/MassTransit.Abstractions.dll",
+        "lib/netstandard2.0/MassTransit.Abstractions.xml",
+        "masstransit.abstractions.8.3.1.nupkg.sha512",
+        "masstransit.abstractions.nuspec",
+        "mt-logo-small.png"
+      ]
+    },
+    "MassTransit.RabbitMQ/8.3.1": {
+      "sha512": "L9TUHFQVN1sXMJBMBy02CDBlWzz14c8qWQ4nSSb5C3pb+w6E+9AzVi+tu0NoiJ8R6YyAUJU/gA7ZeyPbX/ch3Q==",
+      "type": "package",
+      "path": "masstransit.rabbitmq/8.3.1",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "NuGet.README.md",
+        "lib/net472/MassTransit.RabbitMqTransport.dll",
+        "lib/net472/MassTransit.RabbitMqTransport.xml",
+        "lib/net6.0/MassTransit.RabbitMqTransport.dll",
+        "lib/net6.0/MassTransit.RabbitMqTransport.xml",
+        "lib/net8.0/MassTransit.RabbitMqTransport.dll",
+        "lib/net8.0/MassTransit.RabbitMqTransport.xml",
+        "lib/netstandard2.0/MassTransit.RabbitMqTransport.dll",
+        "lib/netstandard2.0/MassTransit.RabbitMqTransport.xml",
+        "masstransit.rabbitmq.8.3.1.nupkg.sha512",
+        "masstransit.rabbitmq.nuspec",
+        "mt-logo-small.png"
       ]
     },
     "Microsoft.AspNetCore.Identity.EntityFrameworkCore/10.0.10": {
@@ -2984,6 +3107,23 @@
         "packageIcon.png"
       ]
     },
+    "RabbitMQ.Client/6.8.1": {
+      "sha512": "jNsmGgmCNw2S/NzskeN2ijtGywtH4Sk/G6jWUTD5sY9SrC27Xz6BsLIiB8hdsfjeyWCa4j4GvCIGkpE8wrjU1Q==",
+      "type": "package",
+      "path": "rabbitmq.client/6.8.1",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "README.md",
+        "icon.png",
+        "lib/net462/RabbitMQ.Client.dll",
+        "lib/net462/RabbitMQ.Client.xml",
+        "lib/netstandard2.0/RabbitMQ.Client.dll",
+        "lib/netstandard2.0/RabbitMQ.Client.xml",
+        "rabbitmq.client.6.8.1.nupkg.sha512",
+        "rabbitmq.client.nuspec"
+      ]
+    },
     "Scalar.AspNetCore/2.0.14": {
       "sha512": "e4pXyxXpoHNPTPHTWjYLgIzilpbSYFNOqb8URMaP0vxMMKKB0Qn2FuBq1JQLW0hEPdZliW0WOYLOxczwOVHMhQ==",
       "type": "package",
@@ -3407,6 +3547,7 @@
   },
   "projectFileDependencyGroups": {
     "net10.0": [
+      "MassTransit.RabbitMQ >= 8.3.1",
       "Microsoft.AspNetCore.OpenApi >= 10.0.10",
       "Microsoft.EntityFrameworkCore.Design >= 10.0.10",
       "Microsoft.EntityFrameworkCore.Tools >= 10.0.10",
@@ -3423,23 +3564,23 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\Franco\\.nuget\\packages\\": {},
-    "D:\\Programs\\Visual Studio\\Shared\\NuGetPackages": {}
+    "C:\\Users\\franc\\.nuget\\packages\\": {},
+    "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Api\\PetCare.Api.csproj",
+      "projectUniqueName": "C:\\_Source\\Franco\\pet-care-services\\Backend\\PetCare.Api\\PetCare.Api.csproj",
       "projectName": "PetCare.Api",
-      "projectPath": "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Api\\PetCare.Api.csproj",
-      "packagesPath": "C:\\Users\\Franco\\.nuget\\packages\\",
-      "outputPath": "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Api\\obj\\",
+      "projectPath": "C:\\_Source\\Franco\\pet-care-services\\Backend\\PetCare.Api\\PetCare.Api.csproj",
+      "packagesPath": "C:\\Users\\franc\\.nuget\\packages\\",
+      "outputPath": "C:\\_Source\\Franco\\pet-care-services\\Backend\\PetCare.Api\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
-        "D:\\Programs\\Visual Studio\\Shared\\NuGetPackages"
+        "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
       ],
       "configFilePaths": [
-        "C:\\Users\\Franco\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\franc\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
@@ -3455,32 +3596,32 @@
           "framework": "net10.0",
           "targetAlias": "net10.0",
           "projectReferences": {
-            "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Core\\PetCare.Core.csproj": {
-              "projectPath": "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Core\\PetCare.Core.csproj"
+            "C:\\_Source\\Franco\\pet-care-services\\Backend\\PetCare.Core\\PetCare.Core.csproj": {
+              "projectPath": "C:\\_Source\\Franco\\pet-care-services\\Backend\\PetCare.Core\\PetCare.Core.csproj"
             },
-            "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Infrastructure\\PetCare.Infrastructure.csproj": {
-              "projectPath": "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Infrastructure\\PetCare.Infrastructure.csproj"
+            "C:\\_Source\\Franco\\pet-care-services\\Backend\\PetCare.Infrastructure\\PetCare.Infrastructure.csproj": {
+              "projectPath": "C:\\_Source\\Franco\\pet-care-services\\Backend\\PetCare.Infrastructure\\PetCare.Infrastructure.csproj"
             },
-            "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Modules\\Billing\\PetCare.Modules.Billing.csproj": {
-              "projectPath": "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Modules\\Billing\\PetCare.Modules.Billing.csproj"
+            "C:\\_Source\\Franco\\pet-care-services\\Backend\\PetCare.Modules\\Billing\\PetCare.Modules.Billing.csproj": {
+              "projectPath": "C:\\_Source\\Franco\\pet-care-services\\Backend\\PetCare.Modules\\Billing\\PetCare.Modules.Billing.csproj"
             },
-            "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Modules\\Booking\\PetCare.Modules.Booking.csproj": {
-              "projectPath": "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Modules\\Booking\\PetCare.Modules.Booking.csproj"
+            "C:\\_Source\\Franco\\pet-care-services\\Backend\\PetCare.Modules\\Booking\\PetCare.Modules.Booking.csproj": {
+              "projectPath": "C:\\_Source\\Franco\\pet-care-services\\Backend\\PetCare.Modules\\Booking\\PetCare.Modules.Booking.csproj"
             },
-            "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Modules\\Identity\\PetCare.Modules.Identity.csproj": {
-              "projectPath": "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Modules\\Identity\\PetCare.Modules.Identity.csproj"
+            "C:\\_Source\\Franco\\pet-care-services\\Backend\\PetCare.Modules\\Identity\\PetCare.Modules.Identity.csproj": {
+              "projectPath": "C:\\_Source\\Franco\\pet-care-services\\Backend\\PetCare.Modules\\Identity\\PetCare.Modules.Identity.csproj"
             },
-            "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Modules\\Pets\\PetCare.Modules.Pets.csproj": {
-              "projectPath": "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Modules\\Pets\\PetCare.Modules.Pets.csproj"
+            "C:\\_Source\\Franco\\pet-care-services\\Backend\\PetCare.Modules\\Pets\\PetCare.Modules.Pets.csproj": {
+              "projectPath": "C:\\_Source\\Franco\\pet-care-services\\Backend\\PetCare.Modules\\Pets\\PetCare.Modules.Pets.csproj"
             },
-            "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Modules\\Promotions\\PetCare.Modules.Promotions.csproj": {
-              "projectPath": "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Modules\\Promotions\\PetCare.Modules.Promotions.csproj"
+            "C:\\_Source\\Franco\\pet-care-services\\Backend\\PetCare.Modules\\Promotions\\PetCare.Modules.Promotions.csproj": {
+              "projectPath": "C:\\_Source\\Franco\\pet-care-services\\Backend\\PetCare.Modules\\Promotions\\PetCare.Modules.Promotions.csproj"
             },
-            "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Modules\\Providers\\PetCare.Modules.Providers.csproj": {
-              "projectPath": "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Modules\\Providers\\PetCare.Modules.Providers.csproj"
+            "C:\\_Source\\Franco\\pet-care-services\\Backend\\PetCare.Modules\\Providers\\PetCare.Modules.Providers.csproj": {
+              "projectPath": "C:\\_Source\\Franco\\pet-care-services\\Backend\\PetCare.Modules\\Providers\\PetCare.Modules.Providers.csproj"
             },
-            "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Modules\\Services\\PetCare.Modules.Services.csproj": {
-              "projectPath": "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Modules\\Services\\PetCare.Modules.Services.csproj"
+            "C:\\_Source\\Franco\\pet-care-services\\Backend\\PetCare.Modules\\Services\\PetCare.Modules.Services.csproj": {
+              "projectPath": "C:\\_Source\\Franco\\pet-care-services\\Backend\\PetCare.Modules\\Services\\PetCare.Modules.Services.csproj"
             }
           }
         }
@@ -3502,6 +3643,10 @@
         "framework": "net10.0",
         "targetAlias": "net10.0",
         "dependencies": {
+          "MassTransit.RabbitMQ": {
+            "target": "Package",
+            "version": "[8.3.1, )"
+          },
           "Microsoft.AspNetCore.OpenApi": {
             "target": "Package",
             "version": "[10.0.10, )"
@@ -3965,7 +4110,7 @@
       "code": "NU1603",
       "level": "Warning",
       "warningLevel": 1,
-      "message": "PetCare.Api depende de Scalar.AspNetCore (>= 2.0.13), pero no se encontró Scalar.AspNetCore 2.0.13. Scalar.AspNetCore 2.0.14 se resolvió en su lugar.",
+      "message": "PetCare.Api depends on Scalar.AspNetCore (>= 2.0.13) but Scalar.AspNetCore 2.0.13 was not found. Scalar.AspNetCore 2.0.14 was resolved instead.",
       "libraryId": "Scalar.AspNetCore",
       "targetGraphs": [
         "net10.0"
@@ -3975,7 +4120,7 @@
       "code": "NU1903",
       "level": "Warning",
       "warningLevel": 1,
-      "message": "El paquete \"Microsoft.OpenApi\" 2.0.0 tiene una vulnerabilidad de gravedad alta conocida, https://github.com/advisories/GHSA-v5pm-xwqc-g5wc",
+      "message": "Package 'Microsoft.OpenApi' 2.0.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-v5pm-xwqc-g5wc",
       "libraryId": "Microsoft.OpenApi",
       "targetGraphs": [
         "net10.0"

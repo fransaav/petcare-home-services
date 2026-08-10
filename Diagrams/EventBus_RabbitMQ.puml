@@ -1,0 +1,34 @@
+@startuml
+!theme plain
+skinparam componentStyle rectangle
+
+title Event Bus Implementation (RabbitMQ & MassTransit)
+
+package "Message Sender" {
+    component "Booking Module\n(Origin)" as booking
+    note right of booking : Publishes\nBookingCreatedEvent
+}
+
+node "RabbitMQ Server (Container)" as rabbitmq #LightGreen {
+    queue "Exchange\nBookingCreatedEvent" as exchange #LightBlue
+    queue "booking-created-queue" as qBilling #LightBlue
+    queue "booking-created-queue_error" as qError #LightCoral
+    
+    exchange -down-> qBilling : routes
+}
+
+package "Message Receivers" {
+    component "Billing Module\n(Consumer)" as billing
+    note right of billing : Subscribes to\nBookingCreatedEvent
+}
+
+booking -right-> exchange : publish
+qBilling -right-> billing : consume (subscribe)
+
+' Optional future receiver to match the image's "Microservice B"
+' queue "booking-created-queue (Promotions)" as qPromotions #LightBlue
+' component "Promotions Module" as promotions
+' exchange -down-> qPromotions : routes
+' qPromotions -right-> promotions : consume
+
+@enduml

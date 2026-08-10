@@ -12,6 +12,7 @@ System_Boundary(petcare, "Pet Care Services System") {
     Container(web_app, "Web Application (SPA)", "Vue 3, TypeScript, Vite", "Provides all Pet Care functionality to customers and providers through their web browser.")
     Container(api, "API Backend (Modular Monolith)", ".NET 8, C#", "Provides Pet Care endpoints via JSON/HTTPS API. Segregated internally by Bounded Contexts.")
     ContainerDb(db, "Database", "Microsoft SQL Server", "Stores information using logically separated schemas (e.g., identity, pets, booking).")
+    ContainerQueue(msgBroker, "Message Broker", "RabbitMQ", "Handles asynchronous event distribution between Bounded Contexts.")
 }
 
 ' External Systems
@@ -26,6 +27,7 @@ Rel_D(provider, web_app, "Visits and uses", "HTTPS")
 ' Relationships - Internal to the System
 Rel_D(web_app, api, "Makes requests to", "JSON/HTTPS")
 Rel_D(api, db, "Reads from and writes to", "Entity Framework Core / TCP:1433")
+Rel_R(api, msgBroker, "Publishes and subscribes to events", "AMQP")
 
 ' Relationships - From the API to External Systems
 Rel_R(api, paymentGateway, "Initiates transactions in", "JSON/HTTPS")

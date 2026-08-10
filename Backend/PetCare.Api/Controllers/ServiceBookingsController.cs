@@ -11,6 +11,8 @@ using PetCare.Modules.Billing.Infrastructure;
 using PetCare.Modules.Providers.Infrastructure;
 using PetCare.Modules.Promotions.Infrastructure;
 using PetCare.BuildingBlocks.Enums;
+using MassTransit;
+using PetCare.BuildingBlocks.Events;
 
 namespace PetCare.Api.Controllers;
 
@@ -24,19 +26,22 @@ public class ServiceBookingsController : ControllerBase
     private readonly ProvidersModuleDbContext _providersContext;
     private readonly PromotionsModuleDbContext _promotionsContext;
     private readonly INotificationService _notificationService;
+    private readonly IPublishEndpoint _publishEndpoint;
 
     public ServiceBookingsController(
         BookingModuleDbContext bookingContext, 
         BillingModuleDbContext billingContext,
         ProvidersModuleDbContext providersContext,
         PromotionsModuleDbContext promotionsContext,
-        INotificationService notificationService)
+        INotificationService notificationService,
+        IPublishEndpoint publishEndpoint)
     {
         _bookingContext = bookingContext;
         _billingContext = billingContext;
         _providersContext = providersContext;
         _promotionsContext = promotionsContext;
         _notificationService = notificationService;
+        _publishEndpoint = publishEndpoint;
     }
 
     [HttpGet]
@@ -227,6 +232,14 @@ public class ServiceBookingsController : ControllerBase
             subject: "Your PetCare Booking is Confirmed!",
             body: $"Your booking for {booking.Type} on {booking.BookingDate} has been created successfully."
         );
+
+        await _publishEndpoint.Publish(new BookingCreatedEvent
+        {
+            BookingId = booking.Id,
+            PetId = booking.PetId,
+            ServiceType = booking.Type.ToString(),
+            Price = booking.FinalPrice
+        });
 
         var response = new ServiceBookingResponseDto
         {

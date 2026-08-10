@@ -51,6 +51,12 @@ Container_Boundary(booking_module, "PetCare.Modules.Booking") {
             + int PetId
             + ServiceType Type
         }
+        
+        class "BookingCreatedEvent" as Event << (E,#LightGreen) Integration Event >> {
+            + int BookingId
+            + int PetId
+            + decimal Price
+        }
     }
 
     Boundary(infrastructure, "Infrastructure Layer") {
@@ -64,6 +70,8 @@ Container_Boundary(booking_module, "PetCare.Modules.Booking") {
     DbContext --> Booking : "Persists"
     Cmd ..> Booking : "Creates"
     Dto ..> Booking : "Maps from"
+    Booking ..> Event : "Produces"
+
 }
 
 ' External Dependencies (Soft links via IDs)

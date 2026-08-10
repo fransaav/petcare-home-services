@@ -6,6 +6,7 @@ title Component Diagram (Level 3) - PetCare Modular Monolith (Sesión III)
 ' Containers and External Systems
 Container(web_app, "Web Application (SPA)", "Vue 3", "Client application that consumes the API.")
 ContainerDb(db, "Database", "Microsoft SQL Server", "Stores business data using separated schemas per module.")
+ContainerQueue(msgBroker, "Event Bus", "RabbitMQ / MassTransit", "Handles async domain events between modules.")
 
 System_Ext(paymentGateway, "Payment Gateway", "Stripe")
 System_Ext(notificationService, "Notifications", "SendGrid")
@@ -79,6 +80,10 @@ Rel_D(promotionsDb, db, "TCP", "Schema: promotions")
 ' Integrations
 Rel_D(billingLogic, paymentGateway, "Sends transactions", "API")
 Rel_D(bookingLogic, notificationService, "Triggers", "API")
+
+' Asynchronous Events
+Rel_R(bookingLogic, msgBroker, "Publishes [BookingCreatedEvent]", "AMQP")
+Rel_L(msgBroker, billingLogic, "Consumes [BookingCreatedEvent]", "AMQP")
 
 SHOW_LEGEND()
 @enduml

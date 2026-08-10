@@ -9,6 +9,8 @@ using PetCare.Modules.Booking.Infrastructure;
 using PetCare.Modules.Billing.Infrastructure;
 using PetCare.Modules.Promotions.Infrastructure;
 using PetCare.BuildingBlocks.Enums;
+using MassTransit;
+using PetCare.Modules.Billing.Application.Consumers;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -32,6 +34,29 @@ builder.Services.AddIdentityApiEndpoints<ApplicationUser>()
 // If Interfaces exist, we can register them. If they were deleted, we should remove these registrations.
 // But for now, we leave them out since the Core project was cleared of Interfaces? Wait. Let me just register AddControllers.
 builder.Services.AddControllers();
+
+builder.Services.AddMassTransit(x =>
+{
+    x.SetEndpointNameFormatter(new CustomEndpointNameFormatter());
+
+    // Register consumers
+    x.AddConsumer<BookingCreatedEventConsumer>();
+
+    x.UsingRabbitMq((context, cfg) =>
+    {
+        cfg.Host("localhost", "/", h =>
+        {
+            h.Username("guest");
+            h.Password("guest");
+        });
+
+        // Configuración de Resiliencia y Rendimiento
+        cfg.PrefetchCount = 16;
+        cfg.UseMessageRetry(r => r.Interval(3, TimeSpan.FromSeconds(5)));
+
+        cfg.ConfigureEndpoints(context);
+    });
+});
 
 var app = builder.Build();
 
@@ -87,3 +112,17 @@ using (var scope = app.Services.CreateScope())
 }
 
 app.Run();
+
+public class CustomEndpointNameFormatter : KebabCaseEndpointNameFormatter
+{
+    public CustomEndpointNameFormatter() : base(false)
+    {
+    }
+
+    public override string Consumer<T>()
+    {
+        var name = base.Consumer<T>();
+        return name.Replace("-event", "-queue");
+    }
+}
+

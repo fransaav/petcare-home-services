@@ -1,50 +1,47 @@
-# PetCare Home Services - Modular Monolith (Sesión 3)
+# PetCare Home Services - Modular Monolith & Event-Driven Architecture (Sesión 4)
 
 ![.NET](https://img.shields.io/badge/.NET-10.0-512BD4?style=flat&logo=dotnet)
 ![SQL Server](https://img.shields.io/badge/SQL_Server-2022-CC292B?style=flat&logo=microsoftsqlserver)
 ![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=flat&logo=docker)
+![RabbitMQ](https://img.shields.io/badge/RabbitMQ-Event%20Bus-FF6600?style=flat&logo=rabbitmq)
 
-Bienvenido al repositorio de **PetCare Home Services**. Este proyecto representa el hito arquitectónico de la **Sesión 3**, donde hemos evolucionado desde un monolito acoplado hacia un **Monolito Modular Estricto**, estableciendo *Bounded Contexts* con aislamiento de datos. Esta arquitectura prepara el terreno para una futura extracción a microservicios.
+Bienvenido al repositorio de **PetCare Home Services**. Este proyecto representa el hito arquitectónico de la **Sesión 4 (Enterprise Integration & Messaging)**. Hemos evolucionado nuestro Monolito Modular Estricto para incorporar una topología de comunicación asíncrona (Event-Driven), garantizando *loose coupling* entre los Bounded Contexts mediante un Message Broker.
 
 ## 🚀 Tecnologías Utilizadas
 
 * **Framework:** .NET 10 (ASP.NET Core Web API)
+* **Message Broker:** RabbitMQ (vía Docker)
+* **Message Bus Abstraction:** MassTransit v8 (Pub/Sub, Retries, Prefetching)
 * **ORM:** Entity Framework Core (Code-First con esquemas aislados)
 * **Base de Datos:** Microsoft SQL Server (vía Docker)
 * **Seguridad:** ASP.NET Core Identity
-* **Arquitectura:** Monolito Modular Estricto (Proyectos por Dominio, DbContext por Módulo).
+* **Arquitectura:** Monolito Modular con Event-Driven Architecture (EDA).
 
-## 📦 Características Implementadas (Casos de Uso)
+## 📦 Características de Integración Implementadas (Sesión 4)
 
-El monolito cubre el 100% de los requerimientos iniciales de negocio:
+1. **Arquitectura Orientada a Eventos:**
+   * Definición de contratos de integración (`IEvent`) en el Shared Kernel (`PetCare.BuildingBlocks`).
+   * Eliminación del acoplamiento síncrono duro entre módulos clave.
 
-1. **Gestión de Perfiles y Mascotas:**
-   * Creación de perfiles de mascotas considerando manejos especiales (`SpecialRequirements`).
-   * Subida de registros de vacunación (Implementado mediante `IFileStorageService` preparado para evolución a Cloud Storage).
-2. **Gestión de Reservas y Agenda:**
-   * Reservas de servicios específicos (Veterinaria, Paseo, Grooming) con modalidad a domicilio.
-   * **Calendario Dinámico:** Validación estricta de solapamiento de horarios y disponibilidad según la agenda de cada proveedor (`ProviderSchedule`).
-   * Operaciones del proveedor (Aceptar, Completar, Rechazar reservas).
-3. **Pagos y Promociones:**
-   * Abstracción de pasarela de pagos (`IPaymentGatewayService`) lista para integrar Stripe/MercadoPago.
-   * Motor de **Promociones (Nacionales y Locales)** con cálculo dinámico del precio final (`FinalPrice`) en base al alcance geográfico (`City`).
-4. **Logística y Notificaciones:**
-   * Sistema de **Notificaciones Síncronas** para confirmaciones y cambios de estado (Estructurado para evolucionar a *Domain Events* o *Outbox Pattern*).
-   * **Servicios Geoespaciales:** Delegación de mapeo de rutas (Client-Side Routing) persistiendo coordenadas exactas (`Latitude`, `Longitude`) para ahorro de costos de API de Mapas en el servidor.
+2. **RabbitMQ y MassTransit:**
+   * Contenedor de RabbitMQ con consola de Management integrada en el flujo local (`docker-compose`).
+   * Configuración centralizada de **MassTransit** en el Host API.
+   * Uso del patrón **Publisher/Subscriber**: El módulo de `Booking` publica `BookingCreatedEvent`, y el módulo de `Billing` está suscrito de forma independiente.
+
+3. **Resiliencia y Nomenclatura (Bonus):**
+   * Configuración de un *Endpoint Name Formatter* customizado (`CustomEndpointNameFormatter`) para usar el sufijo estandarizado `-queue` en lugar de `-event`.
+   * Políticas de resiliencia configuradas directamente en el broker: `PrefetchCount = 16` y `UseMessageRetry (3 intentos)`.
 
 ## 🏗️ Estructura del Proyecto (Bounded Contexts)
 
-La solución ha abandonado las capas genéricas en favor de una segmentación por dominio estricta, lo que garantiza el aislamiento a nivel de compilación y datos:
+La solución está segmentada físicamente en proyectos `.csproj`. Cada módulo gestiona su propia lógica y persistencia, y ahora se comunican de forma reactiva:
 
-* `PetCare.Api`: API Gateway / Host principal que delega a los módulos correspondientes.
-* `PetCare.Modules`: Contiene los **Bounded Contexts** físicamente aislados en sus propios proyectos `.csproj`. Cada módulo gestiona su propia lógica y base de datos:
-  * `Identity`: Gestión de perfiles y autenticación (Schema: `identity`).
-  * `Pets`: Registros de mascotas (Schema: `pets`).
-  * `Providers`: Disponibilidad y tarifas (Schema: `providers`).
-  * `Booking`: Ciclo de vida de las citas (Schema: `booking`).
-  * `Billing`: Pagos y transacciones (Schema: `billing`).
-  * `Promotions`: Motor de marketing (Schema: `promotions`).
-* `PetCare.BuildingBlocks`: Shared Kernel para utilidades transversales e interfaces base.
+* `PetCare.Api`: API Gateway / Host principal que delega a los módulos correspondientes e inicializa la conexión a RabbitMQ.
+* `PetCare.Modules`: 
+  * `Booking`: **(Publisher)** Maneja el ciclo de vida de la reserva y emite eventos de dominio.
+  * `Billing`: **(Consumer)** Escucha eventos de nuevas reservas para generar la facturación.
+  * `Identity`, `Pets`, `Providers`, `Promotions`: Otros Bounded Contexts lógicos (esquemas independientes).
+* `PetCare.BuildingBlocks`: Shared Kernel para utilidades transversales (incluye los contratos de Eventos como `BookingCreatedEvent`).
 
 ## 🛠️ Cómo Ejecutar el Proyecto (Local)
 
@@ -54,14 +51,14 @@ La solución ha abandonado las capas genéricas en favor de una segmentación po
 * EF Core CLI (`dotnet tool install --global dotnet-ef`).
 
 ### Pasos
-1. **Levantar la Base de Datos:**
+1. **Levantar la Infraestructura (BD y RabbitMQ):**
    ```bash
    cd Backend
    docker-compose up -d
    ```
-   *Nota: La base de datos corre en el puerto `14333` para evitar conflictos locales.*
+   *Nota: SQL Server corre en el puerto `14333` y RabbitMQ expone su panel de administración en `15672`.*
 
-2. **Aplicar Migraciones:**
+2. **Aplicar Migraciones (Si aplica):**
    ```bash
    dotnet ef database update --project PetCare.Infrastructure/PetCare.Infrastructure.csproj --startup-project PetCare.Api/PetCare.Api.csproj
    ```
@@ -72,8 +69,11 @@ La solución ha abandonado las capas genéricas en favor de una segmentación po
    dotnet run
    ```
 
-4. **Explorar (Documentación API):**
-   Visita `https://localhost:7196/scalar/v1` (o el puerto que asigne tu consola) para interactuar con los endpoints mediante la nueva interfaz de **Scalar**, una alternativa moderna y más limpia a Swagger UI.
+4. **Explorar (Consola RabbitMQ):**
+   Visita `http://localhost:15672` (Credenciales por defecto: `guest` / `guest`). Podrás observar la creación automática del *Exchange* `BookingCreatedEvent` y la cola ruteada `booking-created-queue`.
+
+5. **Explorar (Documentación API):**
+   Visita `https://localhost:7196/scalar/v1` para interactuar con los endpoints mediante Scalar.
 
 ---
 *Este proyecto es parte del máster en Microservicios, Arquitectura Orientada a Eventos y Cloud-Native.*
