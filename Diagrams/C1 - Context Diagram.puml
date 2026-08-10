@@ -1,0 +1,28 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+title Context Diagram (Level 1) - Pet Care Services
+
+' Actors
+Person(customer, "Customer", "Pet owner. Looks for services and pays.")
+System(petcareSystem, "Pet Care System", "Central booking and logistics platform.")
+Person(provider, "Provider", "Offers services and manages availability.")
+
+' External Systems
+System_Ext(paymentGateway, "Payment Gateway", "Processes payments (e.g. Stripe)")
+System_Ext(notificationService, "Notifications", "Sends Emails/SMS (e.g. SendGrid)")
+System_Ext(mapService, "Map Service", "Calculates routes (e.g. Google Maps)")
+
+' Relationships (PlantUML supports direction suffixes: _R, _L, _D, _U)
+Rel_R(customer, petcareSystem, "Books and pays", "App/Web")
+Rel_L(provider, petcareSystem, "Manages services", "App/Web")
+
+Rel_D(petcareSystem, paymentGateway, "Processes transaction", "API")
+Rel_D(petcareSystem, notificationService, "Triggers alerts", "API")
+Rel_D(petcareSystem, mapService, "Requests routes", "API")
+
+Rel_U(notificationService, customer, "Notifies status")
+Rel_U(notificationService, provider, "Notifies new booking")
+
+SHOW_LEGEND()
+@enduml

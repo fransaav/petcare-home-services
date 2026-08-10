@@ -1,0 +1,40 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+title Container Diagram (Level 2) - Pet Care Services
+
+' Actors
+Person(customer, "Customer", "Pet owner. Looks for services and pays.")
+Person(provider, "Provider", "Offers services and manages availability.")
+
+' System Boundary
+System_Boundary(petcare, "Pet Care Services System") {
+    Container(web_app, "Web Application (SPA)", "Vue 3, TypeScript, Vite", "Provides all Pet Care functionality to customers and providers through their web browser.")
+    Container(api, "API Backend", ".NET 8, C#", "Provides Pet Care endpoints via JSON/HTTPS API. Contains the business logic.")
+    ContainerDb(db, "Database", "Microsoft SQL Server", "Stores information about users, pets, bookings and services.")
+}
+
+' External Systems
+System_Ext(paymentGateway, "Payment Gateway", "Processes payments (e.g. Stripe)")
+System_Ext(notificationService, "Notifications", "Sends Emails/SMS (e.g. SendGrid)")
+System_Ext(mapService, "Map Service", "Calculates routes (e.g. Google Maps)")
+
+' Relationships - From Actors to Application
+Rel_D(customer, web_app, "Visits and uses", "HTTPS")
+Rel_D(provider, web_app, "Visits and uses", "HTTPS")
+
+' Relationships - Internal to the System
+Rel_D(web_app, api, "Makes requests to", "JSON/HTTPS")
+Rel_D(api, db, "Reads from and writes to", "Entity Framework Core / TCP:1433")
+
+' Relationships - From the API to External Systems
+Rel_R(api, paymentGateway, "Initiates transactions in", "JSON/HTTPS")
+Rel_R(api, notificationService, "Triggers alerts in", "JSON/HTTPS")
+Rel_R(api, mapService, "Requests route data from", "JSON/HTTPS")
+
+' Relationships - From External to Actors (Optional, but useful for full context)
+Rel_U(notificationService, customer, "Sends booking status to")
+Rel_U(notificationService, provider, "Notifies new booking to")
+
+SHOW_LEGEND()
+@enduml

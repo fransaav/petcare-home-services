@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  sqldb:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: petcare_sql
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=PetCare_Password123!
+    ports:
+      - "14333:1433"
+    volumes:
+      - sqlvolume:/var/opt/mssql
+
+volumes:
+  sqlvolume:

@@ -1,0 +1,13 @@
+C:\_Source\Franco\pet-care-services\Backend\PetCare.Core\bin\Debug\net10.0\PetCare.Core.deps.json
+C:\_Source\Franco\pet-care-services\Backend\PetCare.Core\bin\Debug\net10.0\PetCare.Core.dll
+C:\_Source\Franco\pet-care-services\Backend\PetCare.Core\bin\Debug\net10.0\PetCare.Core.pdb
+C:\_Source\Franco\pet-care-services\Backend\PetCare.Core\obj\Debug\net10.0\PetCare.Core.csproj.AssemblyReference.cache
+C:\_Source\Franco\pet-care-services\Backend\PetCare.Core\obj\Debug\net10.0\PetCare.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\_Source\Franco\pet-care-services\Backend\PetCare.Core\obj\Debug\net10.0\PetCare.Core.AssemblyInfoInputs.cache
+C:\_Source\Franco\pet-care-services\Backend\PetCare.Core\obj\Debug\net10.0\PetCare.Core.AssemblyInfo.cs
+C:\_Source\Franco\pet-care-services\Backend\PetCare.Core\obj\Debug\net10.0\PetCare.Core.csproj.CoreCompileInputs.cache
+C:\_Source\Franco\pet-care-services\Backend\PetCare.Core\obj\Debug\net10.0\PetCare.Core.sourcelink.json
+C:\_Source\Franco\pet-care-services\Backend\PetCare.Core\obj\Debug\net10.0\PetCare.Core.dll
+C:\_Source\Franco\pet-care-services\Backend\PetCare.Core\obj\Debug\net10.0\refint\PetCare.Core.dll
+C:\_Source\Franco\pet-care-services\Backend\PetCare.Core\obj\Debug\net10.0\PetCare.Core.pdb
+C:\_Source\Franco\pet-care-services\Backend\PetCare.Core\obj\Debug\net10.0\ref\PetCare.Core.dll

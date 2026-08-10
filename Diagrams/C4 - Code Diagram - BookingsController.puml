@@ -1,0 +1,42 @@
+@startuml
+title Code Diagram (C4 Level 4) - ServiceBookingsController Orchestration
+
+class ServiceBookingsController {
+    - PetCareDbContext _context
+    - IPaymentGatewayService _paymentService
+    - INotificationService _notificationService
+    + GetBookings()
+    + CreateBooking(dto)
+    + ConfirmBooking(id)
+    + CancelBooking(id)
+}
+
+interface IPaymentGatewayService {
+    + ProcessPaymentAsync(...)
+}
+
+interface INotificationService {
+    + SendNotificationAsync(...)
+}
+
+class PetCareDbContext {
+    + DbSet<ServiceBooking> Bookings
+    + SaveChangesAsync()
+}
+
+class DummyPaymentGatewayService {
+    + ProcessPaymentAsync(...)
+}
+
+class DummyNotificationService {
+    + SendNotificationAsync(...)
+}
+
+ServiceBookingsController --> PetCareDbContext : Injects (Database)
+ServiceBookingsController --> IPaymentGatewayService : Injects (Payments)
+ServiceBookingsController --> INotificationService : Injects (Alerts)
+
+IPaymentGatewayService <|.. DummyPaymentGatewayService : Implements
+INotificationService <|.. DummyNotificationService : Implements
+
+@enduml

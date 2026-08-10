@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="PetCare.Api/PetCare.Api.csproj" />
+  <Project Path="PetCare.Core/PetCare.Core.csproj" />
+  <Project Path="PetCare.Infrastructure/PetCare.Infrastructure.csproj" />
+</Solution>
