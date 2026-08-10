@@ -11,3 +11,16 @@ C:\_Source\Franco\pet-care-services\Backend\PetCare.Core\obj\Debug\net10.0\PetCa
 C:\_Source\Franco\pet-care-services\Backend\PetCare.Core\obj\Debug\net10.0\refint\PetCare.Core.dll
 C:\_Source\Franco\pet-care-services\Backend\PetCare.Core\obj\Debug\net10.0\PetCare.Core.pdb
 C:\_Source\Franco\pet-care-services\Backend\PetCare.Core\obj\Debug\net10.0\ref\PetCare.Core.dll
+D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.Core\bin\Debug\net10.0\PetCare.Core.deps.json
+D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.Core\bin\Debug\net10.0\PetCare.Core.dll
+D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.Core\bin\Debug\net10.0\PetCare.Core.pdb
+D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.Core\obj\Debug\net10.0\PetCare.Core.csproj.AssemblyReference.cache
+D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.Core\obj\Debug\net10.0\PetCare.Core.GeneratedMSBuildEditorConfig.editorconfig
+D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.Core\obj\Debug\net10.0\PetCare.Core.AssemblyInfoInputs.cache
+D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.Core\obj\Debug\net10.0\PetCare.Core.AssemblyInfo.cs
+D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.Core\obj\Debug\net10.0\PetCare.Core.csproj.CoreCompileInputs.cache
+D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.Core\obj\Debug\net10.0\PetCare.Core.sourcelink.json
+D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.Core\obj\Debug\net10.0\PetCare.Core.dll
+D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.Core\obj\Debug\net10.0\refint\PetCare.Core.dll
+D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.Core\obj\Debug\net10.0\PetCare.Core.pdb
+D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.Core\obj\Debug\net10.0\ref\PetCare.Core.dll

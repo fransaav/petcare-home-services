@@ -1,60 +1,84 @@
 @startuml
 !include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
 
-title Component Diagram (Level 3) - API Backend (.NET 8)
+title Component Diagram (Level 3) - PetCare Modular Monolith (Sesión III)
 
-' Containers and External Systems (Component Context)
+' Containers and External Systems
 Container(web_app, "Web Application (SPA)", "Vue 3", "Client application that consumes the API.")
-ContainerDb(db, "Database", "Microsoft SQL Server", "Stores the business data.")
+ContainerDb(db, "Database", "Microsoft SQL Server", "Stores business data using separated schemas per module.")
 
 System_Ext(paymentGateway, "Payment Gateway", "Stripe")
 System_Ext(notificationService, "Notifications", "SendGrid")
 
-' Container Boundary (API)
-Container_Boundary(api, "API Backend") {
+' Modular Monolith Boundary
+Container_Boundary(api, "API Backend (Modular Monolith)") {
     
-    ' Presentation Layer / API Controllers
-    Component(authController, "AuthController", "ASP.NET Core Controller", "Handles user registration and authentication.")
-    Component(petsController, "PetsController", "ASP.NET Core Controller", "Pet CRUD and document uploads.")
-    Component(bookingsController, "ServiceBookingsController", "ASP.NET Core Controller", "Manages the booking lifecycle.")
-    Component(paymentsController, "PaymentsController", "ASP.NET Core Controller", "Payment processing.")
-    Component(providerControllers, "Provider Controllers", "ASP.NET Core Controllers", "Manages provider profile, rates and availability.")
-    Component(adminController, "Admin / Promos Controllers", "ASP.NET Core Controllers", "Site administration and promotions.")
-    
-    ' Infrastructure Layer (Services and Integrations)
-    Component(fileStorageService, "LocalFileStorageService", "IFileStorageService", "Manages file uploads (e.g. vaccination records) locally.")
-    Component(paymentService, "DummyPaymentGatewayService", "IPaymentGatewayService", "Adapter to interact with the payment gateway.")
-    Component(notifService, "DummyNotificationService", "INotificationService", "Adapter to trigger notifications.")
-    
-    ' Data Layer (ORM)
-    Component(dbContext, "PetCareDbContext", "Entity Framework Core", "Central DbContext for persistence and data access.")
+    Component(apiHost, "PetCare.Api", "ASP.NET Core", "Hosts the application, registers IoC, exposes endpoints and delegates to modules.")
+
+    Boundary(modules, "PetCare.Modules (Bounded Contexts)") {
+        
+        Boundary(mIdentity, "Identity") {
+            Component(identityLogic, "Identity Module", ".NET Class Library", "Domain & Application logic for Users.")
+            Component(identityDb, "IdentityDbContext", "EF Core", "Schema: identity")
+        }
+        
+        Boundary(mPets, "Pet Management") {
+            Component(petsLogic, "Pets Module", ".NET Class Library", "Domain & Application logic for Pets.")
+            Component(petsDb, "PetsDbContext", "EF Core", "Schema: pets")
+        }
+        
+        Boundary(mProviders, "Provider Management") {
+            Component(providersLogic, "Providers Module", ".NET Class Library", "Domain & Application logic for Schedules/Rates.")
+            Component(providersDb, "ProvidersDbContext", "EF Core", "Schema: providers")
+        }
+        
+        Boundary(mBooking, "Booking Management") {
+            Component(bookingLogic, "Booking Module", ".NET Class Library", "Domain & Application logic for Service Bookings.")
+            Component(bookingDb, "BookingDbContext", "EF Core", "Schema: booking")
+        }
+        
+        Boundary(mBilling, "Billing") {
+            Component(billingLogic, "Billing Module", ".NET Class Library", "Domain & Application logic for Payments.")
+            Component(billingDb, "BillingDbContext", "EF Core", "Schema: billing")
+        }
+        
+        Boundary(mPromotions, "Promotions") {
+            Component(promotionsLogic, "Promotions Module", ".NET Class Library", "Domain & Application logic for Marketing.")
+            Component(promotionsDb, "PromotionsDbContext", "EF Core", "Schema: promotions")
+        }
+    }
 }
 
-' Relationships - Client to Controllers
-Rel_D(web_app, authController, "Calls", "JSON/HTTPS")
-Rel_D(web_app, petsController, "Calls", "JSON/HTTPS")
-Rel_D(web_app, bookingsController, "Calls", "JSON/HTTPS")
-Rel_D(web_app, paymentsController, "Calls", "JSON/HTTPS")
-Rel_D(web_app, providerControllers, "Calls", "JSON/HTTPS")
-Rel_D(web_app, adminController, "Calls", "JSON/HTTPS")
+' Relationships - Client to API
+Rel_D(web_app, apiHost, "Calls", "JSON/HTTPS")
 
-' Relationships - Controllers to DbContext
-Rel_D(authController, dbContext, "Reads/Writes", "C#")
-Rel_D(petsController, dbContext, "Reads/Writes", "C#")
-Rel_D(bookingsController, dbContext, "Reads/Writes", "C#")
-Rel_D(paymentsController, dbContext, "Reads/Writes", "C#")
-Rel_D(providerControllers, dbContext, "Reads/Writes", "C#")
-Rel_D(adminController, dbContext, "Reads/Writes", "C#")
+' API Host delegates to Modules
+Rel_D(apiHost, identityLogic, "Delegates to")
+Rel_D(apiHost, petsLogic, "Delegates to")
+Rel_D(apiHost, providersLogic, "Delegates to")
+Rel_D(apiHost, bookingLogic, "Delegates to")
+Rel_D(apiHost, billingLogic, "Delegates to")
+Rel_D(apiHost, promotionsLogic, "Delegates to")
 
-' Relationships - Controllers to Infrastructure Services
-Rel_D(petsController, fileStorageService, "Uses", "C#")
-Rel_D(paymentsController, paymentService, "Uses", "C#")
-Rel_D(bookingsController, notifService, "Uses", "C#")
+' Modules to their isolated DbContexts
+Rel_D(identityLogic, identityDb, "Reads/Writes")
+Rel_D(petsLogic, petsDb, "Reads/Writes")
+Rel_D(providersLogic, providersDb, "Reads/Writes")
+Rel_D(bookingLogic, bookingDb, "Reads/Writes")
+Rel_D(billingLogic, billingDb, "Reads/Writes")
+Rel_D(promotionsLogic, promotionsDb, "Reads/Writes")
 
-' Relationships - DbContext and Services to the outside
-Rel_D(dbContext, db, "Executes queries/commands", "TCP:1433")
-Rel_D(paymentService, paymentGateway, "Sends transactions", "API")
-Rel_D(notifService, notificationService, "Queues messages", "API")
+' DbContexts to Physical Database (Isolated Schemas)
+Rel_D(identityDb, db, "TCP", "Schema: identity")
+Rel_D(petsDb, db, "TCP", "Schema: pets")
+Rel_D(providersDb, db, "TCP", "Schema: providers")
+Rel_D(bookingDb, db, "TCP", "Schema: booking")
+Rel_D(billingDb, db, "TCP", "Schema: billing")
+Rel_D(promotionsDb, db, "TCP", "Schema: promotions")
+
+' Integrations
+Rel_D(billingLogic, paymentGateway, "Sends transactions", "API")
+Rel_D(bookingLogic, notificationService, "Triggers", "API")
 
 SHOW_LEGEND()
 @enduml

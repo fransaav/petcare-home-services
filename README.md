@@ -1,18 +1,18 @@
-# PetCare Home Services - Monolith Core (Sesión 2)
+# PetCare Home Services - Modular Monolith (Sesión 3)
 
 ![.NET](https://img.shields.io/badge/.NET-10.0-512BD4?style=flat&logo=dotnet)
 ![SQL Server](https://img.shields.io/badge/SQL_Server-2022-CC292B?style=flat&logo=microsoftsqlserver)
 ![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=flat&logo=docker)
 
-Bienvenido al repositorio de **PetCare Home Services**, el backend core para la plataforma integral de servicios de cuidado de mascotas. Este proyecto representa el hito arquitectónico de la **Sesión 2** (Construcción del Monolito) en preparación para una futura evolución hacia microservicios y arquitectura orientada a eventos.
+Bienvenido al repositorio de **PetCare Home Services**. Este proyecto representa el hito arquitectónico de la **Sesión 3**, donde hemos evolucionado desde un monolito acoplado hacia un **Monolito Modular Estricto**, estableciendo *Bounded Contexts* con aislamiento de datos. Esta arquitectura prepara el terreno para una futura extracción a microservicios.
 
 ## 🚀 Tecnologías Utilizadas
 
 * **Framework:** .NET 10 (ASP.NET Core Web API)
-* **ORM:** Entity Framework Core (Code-First)
+* **ORM:** Entity Framework Core (Code-First con esquemas aislados)
 * **Base de Datos:** Microsoft SQL Server (vía Docker)
 * **Seguridad:** ASP.NET Core Identity
-* **Arquitectura:** N-Capas / Monolito Modular Básico (Api, Core, Infrastructure) con patrones de Puertos y Adaptadores.
+* **Arquitectura:** Monolito Modular Estricto (Proyectos por Dominio, DbContext por Módulo).
 
 ## 📦 Características Implementadas (Casos de Uso)
 
@@ -32,13 +32,19 @@ El monolito cubre el 100% de los requerimientos iniciales de negocio:
    * Sistema de **Notificaciones Síncronas** para confirmaciones y cambios de estado (Estructurado para evolucionar a *Domain Events* o *Outbox Pattern*).
    * **Servicios Geoespaciales:** Delegación de mapeo de rutas (Client-Side Routing) persistiendo coordenadas exactas (`Latitude`, `Longitude`) para ahorro de costos de API de Mapas en el servidor.
 
-## 🏗️ Estructura del Proyecto
+## 🏗️ Estructura del Proyecto (Bounded Contexts)
 
-La solución está dividida en tres capas principales para separar las responsabilidades:
+La solución ha abandonado las capas genéricas en favor de una segmentación por dominio estricta, lo que garantiza el aislamiento a nivel de compilación y datos:
 
-* `PetCare.Core`: Contiene las Entidades de Dominio (Modelos), Enums y los "Puertos" (Interfaces de servicios).
-* `PetCare.Infrastructure`: Implementa los "Adaptadores" (Acceso a base de datos con EF Core, simulaciones de pagos y notificaciones, y almacenamiento de archivos local).
-* `PetCare.Api`: Expone los endpoints HTTP (Controladores) y configura la inyección de dependencias (`Program.cs`).
+* `PetCare.Api`: API Gateway / Host principal que delega a los módulos correspondientes.
+* `PetCare.Modules`: Contiene los **Bounded Contexts** físicamente aislados en sus propios proyectos `.csproj`. Cada módulo gestiona su propia lógica y base de datos:
+  * `Identity`: Gestión de perfiles y autenticación (Schema: `identity`).
+  * `Pets`: Registros de mascotas (Schema: `pets`).
+  * `Providers`: Disponibilidad y tarifas (Schema: `providers`).
+  * `Booking`: Ciclo de vida de las citas (Schema: `booking`).
+  * `Billing`: Pagos y transacciones (Schema: `billing`).
+  * `Promotions`: Motor de marketing (Schema: `promotions`).
+* `PetCare.BuildingBlocks`: Shared Kernel para utilidades transversales e interfaces base.
 
 ## 🛠️ Cómo Ejecutar el Proyecto (Local)
 

@@ -4080,23 +4080,23 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\franc\\.nuget\\packages\\": {},
-    "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
+    "C:\\Users\\Franco\\.nuget\\packages\\": {},
+    "D:\\Programs\\Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "c:\\_Source\\Franco\\pet-care-services\\Backend\\PetCare.Infrastructure\\PetCare.Infrastructure.csproj",
+      "projectUniqueName": "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Infrastructure\\PetCare.Infrastructure.csproj",
       "projectName": "PetCare.Infrastructure",
-      "projectPath": "c:\\_Source\\Franco\\pet-care-services\\Backend\\PetCare.Infrastructure\\PetCare.Infrastructure.csproj",
-      "packagesPath": "C:\\Users\\franc\\.nuget\\packages\\",
-      "outputPath": "c:\\_Source\\Franco\\pet-care-services\\Backend\\PetCare.Infrastructure\\obj\\",
+      "projectPath": "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Infrastructure\\PetCare.Infrastructure.csproj",
+      "packagesPath": "C:\\Users\\Franco\\.nuget\\packages\\",
+      "outputPath": "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Infrastructure\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
-        "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        "D:\\Programs\\Visual Studio\\Shared\\NuGetPackages"
       ],
       "configFilePaths": [
-        "C:\\Users\\franc\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\Franco\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
@@ -4112,8 +4112,8 @@
           "framework": "net10.0",
           "targetAlias": "net10.0",
           "projectReferences": {
-            "C:\\_Source\\Franco\\pet-care-services\\Backend\\PetCare.Core\\PetCare.Core.csproj": {
-              "projectPath": "C:\\_Source\\Franco\\pet-care-services\\Backend\\PetCare.Core\\PetCare.Core.csproj"
+            "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Core\\PetCare.Core.csproj": {
+              "projectPath": "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Core\\PetCare.Core.csproj"
             }
           }
         }

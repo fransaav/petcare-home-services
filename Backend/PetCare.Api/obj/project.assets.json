@@ -1102,6 +1102,16 @@
           "buildTransitive/net8.0/_._": {}
         }
       },
+      "PetCare.BuildingBlocks/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "compile": {
+          "bin/placeholder/PetCare.BuildingBlocks.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/PetCare.BuildingBlocks.dll": {}
+        }
+      },
       "PetCare.Core/1.0.0": {
         "type": "project",
         "framework": ".NETCoreApp,Version=v10.0",
@@ -1125,6 +1135,105 @@
         },
         "runtime": {
           "bin/placeholder/PetCare.Infrastructure.dll": {}
+        }
+      },
+      "PetCare.Modules.Billing/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "dependencies": {
+          "Microsoft.EntityFrameworkCore": "10.0.10",
+          "PetCare.BuildingBlocks": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/PetCare.Modules.Billing.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/PetCare.Modules.Billing.dll": {}
+        }
+      },
+      "PetCare.Modules.Booking/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "dependencies": {
+          "Microsoft.EntityFrameworkCore": "10.0.10",
+          "PetCare.BuildingBlocks": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/PetCare.Modules.Booking.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/PetCare.Modules.Booking.dll": {}
+        }
+      },
+      "PetCare.Modules.Identity/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "dependencies": {
+          "Microsoft.AspNetCore.Identity.EntityFrameworkCore": "10.0.10",
+          "Microsoft.EntityFrameworkCore": "10.0.10",
+          "PetCare.BuildingBlocks": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/PetCare.Modules.Identity.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/PetCare.Modules.Identity.dll": {}
+        }
+      },
+      "PetCare.Modules.Pets/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "dependencies": {
+          "Microsoft.EntityFrameworkCore": "10.0.10",
+          "PetCare.BuildingBlocks": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/PetCare.Modules.Pets.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/PetCare.Modules.Pets.dll": {}
+        }
+      },
+      "PetCare.Modules.Promotions/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "dependencies": {
+          "Microsoft.EntityFrameworkCore": "10.0.10",
+          "PetCare.BuildingBlocks": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/PetCare.Modules.Promotions.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/PetCare.Modules.Promotions.dll": {}
+        }
+      },
+      "PetCare.Modules.Providers/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "dependencies": {
+          "Microsoft.EntityFrameworkCore": "10.0.10",
+          "PetCare.BuildingBlocks": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/PetCare.Modules.Providers.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/PetCare.Modules.Providers.dll": {}
+        }
+      },
+      "PetCare.Modules.Services/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "dependencies": {
+          "Microsoft.EntityFrameworkCore": "10.0.10",
+          "PetCare.BuildingBlocks": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/PetCare.Modules.Services.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/PetCare.Modules.Services.dll": {}
         }
       }
     }
@@ -3242,6 +3351,11 @@
         "useSharedDesignerContext.txt"
       ]
     },
+    "PetCare.BuildingBlocks/1.0.0": {
+      "type": "project",
+      "path": "../PetCare.BuildingBlocks/PetCare.BuildingBlocks.csproj",
+      "msbuildProject": "../PetCare.BuildingBlocks/PetCare.BuildingBlocks.csproj"
+    },
     "PetCare.Core/1.0.0": {
       "type": "project",
       "path": "../PetCare.Core/PetCare.Core.csproj",
@@ -3251,6 +3365,41 @@
       "type": "project",
       "path": "../PetCare.Infrastructure/PetCare.Infrastructure.csproj",
       "msbuildProject": "../PetCare.Infrastructure/PetCare.Infrastructure.csproj"
+    },
+    "PetCare.Modules.Billing/1.0.0": {
+      "type": "project",
+      "path": "../PetCare.Modules/Billing/PetCare.Modules.Billing.csproj",
+      "msbuildProject": "../PetCare.Modules/Billing/PetCare.Modules.Billing.csproj"
+    },
+    "PetCare.Modules.Booking/1.0.0": {
+      "type": "project",
+      "path": "../PetCare.Modules/Booking/PetCare.Modules.Booking.csproj",
+      "msbuildProject": "../PetCare.Modules/Booking/PetCare.Modules.Booking.csproj"
+    },
+    "PetCare.Modules.Identity/1.0.0": {
+      "type": "project",
+      "path": "../PetCare.Modules/Identity/PetCare.Modules.Identity.csproj",
+      "msbuildProject": "../PetCare.Modules/Identity/PetCare.Modules.Identity.csproj"
+    },
+    "PetCare.Modules.Pets/1.0.0": {
+      "type": "project",
+      "path": "../PetCare.Modules/Pets/PetCare.Modules.Pets.csproj",
+      "msbuildProject": "../PetCare.Modules/Pets/PetCare.Modules.Pets.csproj"
+    },
+    "PetCare.Modules.Promotions/1.0.0": {
+      "type": "project",
+      "path": "../PetCare.Modules/Promotions/PetCare.Modules.Promotions.csproj",
+      "msbuildProject": "../PetCare.Modules/Promotions/PetCare.Modules.Promotions.csproj"
+    },
+    "PetCare.Modules.Providers/1.0.0": {
+      "type": "project",
+      "path": "../PetCare.Modules/Providers/PetCare.Modules.Providers.csproj",
+      "msbuildProject": "../PetCare.Modules/Providers/PetCare.Modules.Providers.csproj"
+    },
+    "PetCare.Modules.Services/1.0.0": {
+      "type": "project",
+      "path": "../PetCare.Modules/Services/PetCare.Modules.Services.csproj",
+      "msbuildProject": "../PetCare.Modules/Services/PetCare.Modules.Services.csproj"
     }
   },
   "projectFileDependencyGroups": {
@@ -3260,27 +3409,34 @@
       "Microsoft.EntityFrameworkCore.Tools >= 10.0.10",
       "PetCare.Core >= 1.0.0",
       "PetCare.Infrastructure >= 1.0.0",
+      "PetCare.Modules.Billing >= 1.0.0",
+      "PetCare.Modules.Booking >= 1.0.0",
+      "PetCare.Modules.Identity >= 1.0.0",
+      "PetCare.Modules.Pets >= 1.0.0",
+      "PetCare.Modules.Promotions >= 1.0.0",
+      "PetCare.Modules.Providers >= 1.0.0",
+      "PetCare.Modules.Services >= 1.0.0",
       "Scalar.AspNetCore >= 2.0.13"
     ]
   },
   "packageFolders": {
-    "C:\\Users\\franc\\.nuget\\packages\\": {},
-    "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
+    "C:\\Users\\Franco\\.nuget\\packages\\": {},
+    "D:\\Programs\\Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\_Source\\Franco\\pet-care-services\\Backend\\PetCare.Api\\PetCare.Api.csproj",
+      "projectUniqueName": "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Api\\PetCare.Api.csproj",
       "projectName": "PetCare.Api",
-      "projectPath": "C:\\_Source\\Franco\\pet-care-services\\Backend\\PetCare.Api\\PetCare.Api.csproj",
-      "packagesPath": "C:\\Users\\franc\\.nuget\\packages\\",
-      "outputPath": "C:\\_Source\\Franco\\pet-care-services\\Backend\\PetCare.Api\\obj\\",
+      "projectPath": "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Api\\PetCare.Api.csproj",
+      "packagesPath": "C:\\Users\\Franco\\.nuget\\packages\\",
+      "outputPath": "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Api\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
-        "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        "D:\\Programs\\Visual Studio\\Shared\\NuGetPackages"
       ],
       "configFilePaths": [
-        "C:\\Users\\franc\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\Franco\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
@@ -3296,11 +3452,32 @@
           "framework": "net10.0",
           "targetAlias": "net10.0",
           "projectReferences": {
-            "C:\\_Source\\Franco\\pet-care-services\\Backend\\PetCare.Core\\PetCare.Core.csproj": {
-              "projectPath": "C:\\_Source\\Franco\\pet-care-services\\Backend\\PetCare.Core\\PetCare.Core.csproj"
+            "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Core\\PetCare.Core.csproj": {
+              "projectPath": "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Core\\PetCare.Core.csproj"
             },
-            "C:\\_Source\\Franco\\pet-care-services\\Backend\\PetCare.Infrastructure\\PetCare.Infrastructure.csproj": {
-              "projectPath": "C:\\_Source\\Franco\\pet-care-services\\Backend\\PetCare.Infrastructure\\PetCare.Infrastructure.csproj"
+            "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Infrastructure\\PetCare.Infrastructure.csproj": {
+              "projectPath": "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Infrastructure\\PetCare.Infrastructure.csproj"
+            },
+            "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Modules\\Billing\\PetCare.Modules.Billing.csproj": {
+              "projectPath": "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Modules\\Billing\\PetCare.Modules.Billing.csproj"
+            },
+            "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Modules\\Booking\\PetCare.Modules.Booking.csproj": {
+              "projectPath": "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Modules\\Booking\\PetCare.Modules.Booking.csproj"
+            },
+            "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Modules\\Identity\\PetCare.Modules.Identity.csproj": {
+              "projectPath": "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Modules\\Identity\\PetCare.Modules.Identity.csproj"
+            },
+            "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Modules\\Pets\\PetCare.Modules.Pets.csproj": {
+              "projectPath": "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Modules\\Pets\\PetCare.Modules.Pets.csproj"
+            },
+            "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Modules\\Promotions\\PetCare.Modules.Promotions.csproj": {
+              "projectPath": "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Modules\\Promotions\\PetCare.Modules.Promotions.csproj"
+            },
+            "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Modules\\Providers\\PetCare.Modules.Providers.csproj": {
+              "projectPath": "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Modules\\Providers\\PetCare.Modules.Providers.csproj"
+            },
+            "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Modules\\Services\\PetCare.Modules.Services.csproj": {
+              "projectPath": "D:\\Desarrollo\\Personal\\petcare-home-services\\Backend\\PetCare.Modules\\Services\\PetCare.Modules.Services.csproj"
             }
           }
         }
@@ -3785,7 +3962,7 @@
       "code": "NU1603",
       "level": "Warning",
       "warningLevel": 1,
-      "message": "PetCare.Api depends on Scalar.AspNetCore (>= 2.0.13) but Scalar.AspNetCore 2.0.13 was not found. Scalar.AspNetCore 2.0.14 was resolved instead.",
+      "message": "PetCare.Api depende de Scalar.AspNetCore (>= 2.0.13), pero no se encontró Scalar.AspNetCore 2.0.13. Scalar.AspNetCore 2.0.14 se resolvió en su lugar.",
       "libraryId": "Scalar.AspNetCore",
       "targetGraphs": [
         "net10.0"
@@ -3795,7 +3972,7 @@
       "code": "NU1903",
       "level": "Warning",
       "warningLevel": 1,
-      "message": "Package 'Microsoft.OpenApi' 2.0.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-v5pm-xwqc-g5wc",
+      "message": "El paquete \"Microsoft.OpenApi\" 2.0.0 tiene una vulnerabilidad de gravedad alta conocida, https://github.com/advisories/GHSA-v5pm-xwqc-g5wc",
       "libraryId": "Microsoft.OpenApi",
       "targetGraphs": [
         "net10.0"

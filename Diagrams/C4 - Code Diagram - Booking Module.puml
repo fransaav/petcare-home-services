@@ -1,0 +1,76 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+' Although it's C4_Component, we use it for class-level (Code) representation
+
+title Code Diagram (Level 4) - Booking Module
+
+' Define Boundary
+Container_Boundary(booking_module, "PetCare.Modules.Booking") {
+    
+    Boundary(domain, "Domain Layer") {
+        class "ServiceBooking" as Booking {
+            + int Id
+            + ServiceType Type
+            + BookingStatus Status
+            + DateTime BookingDate
+            + decimal Price
+            --
+            ' Foreign Keys instead of object references
+            + int PetId
+            + string OwnerId
+            + string? ProviderId
+            + int? PromotionId
+        }
+
+        enum "BookingStatus" as Status {
+            Pending
+            Confirmed
+            Rejected
+            Completed
+        }
+
+        enum "ServiceType" as Type {
+            Grooming
+            Veterinary
+            Walking
+            Boarding
+        }
+
+        Booking --> Status
+        Booking --> Type
+    }
+
+    Boundary(application, "Application Layer") {
+        class "ServiceBookingDTO" as Dto {
+            + int Id
+            + string Status
+            + decimal FinalPrice
+        }
+        
+        class "CreateBookingCommand" as Cmd {
+            + int PetId
+            + ServiceType Type
+        }
+    }
+
+    Boundary(infrastructure, "Infrastructure Layer") {
+        class "BookingModuleDbContext" as DbContext {
+            + DbSet<ServiceBooking> ServiceBookings
+            # void OnModelCreating(ModelBuilder)
+        }
+    }
+
+    ' Relationships within Module
+    DbContext --> Booking : "Persists"
+    Cmd ..> Booking : "Creates"
+    Dto ..> Booking : "Maps from"
+}
+
+' External Dependencies (Soft links via IDs)
+class "PetCare.Modules.Pets.Domain.Pet" as PetEntity << (E,#FF7700) External >>
+class "PetCare.Modules.Identity.Domain.ApplicationUser" as UserEntity << (E,#FF7700) External >>
+
+Booking ..> PetEntity : "References by PetId"
+Booking ..> UserEntity : "References by OwnerId/ProviderId"
+
+@enduml
