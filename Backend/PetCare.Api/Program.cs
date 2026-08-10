@@ -1,7 +1,13 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
-using PetCare.Core.Entities;
+using PetCare.Modules.Identity.Domain;
+using PetCare.Modules.Pets.Domain;
+using PetCare.Modules.Providers.Domain;
+using PetCare.Modules.Services.Domain;
+using PetCare.Modules.Booking.Domain;
+using PetCare.Modules.Billing.Domain;
+using PetCare.Modules.Promotions.Domain;
 using PetCare.Infrastructure.Data;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -79,3 +85,4 @@ using (var scope = app.Services.CreateScope())
 }
 
 app.Run();
+

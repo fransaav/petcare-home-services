@@ -1,7 +1,13 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using PetCare.Core.Entities;
+using PetCare.Modules.Identity.Domain;
+using PetCare.Modules.Pets.Domain;
+using PetCare.Modules.Providers.Domain;
+using PetCare.Modules.Services.Domain;
+using PetCare.Modules.Booking.Domain;
+using PetCare.Modules.Billing.Domain;
+using PetCare.Modules.Promotions.Domain;
 using System.ComponentModel.DataAnnotations;
 
 namespace PetCare.Api.Controllers;
@@ -147,3 +153,4 @@ public class UpdateProviderAdminRequest
     [Required]
     public string ProviderType { get; set; } = null!;
 }
+

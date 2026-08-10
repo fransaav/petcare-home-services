@@ -164,3 +164,6 @@ C:\_Source\Franco\pet-care-services\Backend\PetCare.Api\obj\Debug\net10.0\PetCar
 C:\_Source\Franco\pet-care-services\Backend\PetCare.Api\obj\Debug\net10.0\ref\PetCare.Api.dll
 C:\_Source\Franco\pet-care-services\Backend\petcare.api\bin\Debug\net10.0\Scalar.AspNetCore.dll
 C:\_Source\Franco\pet-care-services\Backend\PetCare.Api\bin\Debug\net10.0\PetCare.Api.staticwebassets.runtime.json
+D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.Api\obj\Debug\net10.0\PetCare.Api.dll
+D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.Api\obj\Debug\net10.0\refint\PetCare.Api.dll
+D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.Api\obj\Debug\net10.0\PetCare.Api.pdb

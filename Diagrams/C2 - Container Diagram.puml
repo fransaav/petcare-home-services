@@ -1,7 +1,7 @@
 @startuml
 !include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
 
-title Container Diagram (Level 2) - Pet Care Services
+title Container Diagram (Level 2) - Pet Care Services (Modular Monolith)
 
 ' Actors
 Person(customer, "Customer", "Pet owner. Looks for services and pays.")
@@ -10,8 +10,8 @@ Person(provider, "Provider", "Offers services and manages availability.")
 ' System Boundary
 System_Boundary(petcare, "Pet Care Services System") {
     Container(web_app, "Web Application (SPA)", "Vue 3, TypeScript, Vite", "Provides all Pet Care functionality to customers and providers through their web browser.")
-    Container(api, "API Backend", ".NET 8, C#", "Provides Pet Care endpoints via JSON/HTTPS API. Contains the business logic.")
-    ContainerDb(db, "Database", "Microsoft SQL Server", "Stores information about users, pets, bookings and services.")
+    Container(api, "API Backend (Modular Monolith)", ".NET 8, C#", "Provides Pet Care endpoints via JSON/HTTPS API. Segregated internally by Bounded Contexts.")
+    ContainerDb(db, "Database", "Microsoft SQL Server", "Stores information using logically separated schemas (e.g., identity, pets, booking).")
 }
 
 ' External Systems

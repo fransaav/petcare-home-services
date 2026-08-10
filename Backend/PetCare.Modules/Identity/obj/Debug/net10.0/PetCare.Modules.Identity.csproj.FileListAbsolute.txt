@@ -1,0 +1,16 @@
+D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.Modules\Identity\bin\Debug\net10.0\PetCare.Modules.Identity.deps.json
+D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.Modules\Identity\bin\Debug\net10.0\PetCare.Modules.Identity.dll
+D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.Modules\Identity\bin\Debug\net10.0\PetCare.Modules.Identity.pdb
+D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.Modules\Identity\bin\Debug\net10.0\PetCare.BuildingBlocks.dll
+D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.Modules\Identity\bin\Debug\net10.0\PetCare.BuildingBlocks.pdb
+D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.Modules\Identity\obj\Debug\net10.0\PetCare.Modules.Identity.csproj.AssemblyReference.cache
+D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.Modules\Identity\obj\Debug\net10.0\PetCare.Modules.Identity.GeneratedMSBuildEditorConfig.editorconfig
+D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.Modules\Identity\obj\Debug\net10.0\PetCare.Modules.Identity.AssemblyInfoInputs.cache
+D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.Modules\Identity\obj\Debug\net10.0\PetCare.Modules.Identity.AssemblyInfo.cs
+D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.Modules\Identity\obj\Debug\net10.0\PetCare.Modules.Identity.csproj.CoreCompileInputs.cache
+D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.Modules\Identity\obj\Debug\net10.0\PetCare.Modules.Identity.sourcelink.json
+D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.Modules\Identity\obj\Debug\net10.0\PetCare..8FB5E9E5.Up2Date
+D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.Modules\Identity\obj\Debug\net10.0\PetCare.Modules.Identity.dll
+D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.Modules\Identity\obj\Debug\net10.0\refint\PetCare.Modules.Identity.dll
+D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.Modules\Identity\obj\Debug\net10.0\PetCare.Modules.Identity.pdb
+D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.Modules\Identity\obj\Debug\net10.0\ref\PetCare.Modules.Identity.dll

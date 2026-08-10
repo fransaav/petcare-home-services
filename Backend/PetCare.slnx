@@ -2,4 +2,12 @@
   <Project Path="PetCare.Api/PetCare.Api.csproj" />
   <Project Path="PetCare.Core/PetCare.Core.csproj" />
   <Project Path="PetCare.Infrastructure/PetCare.Infrastructure.csproj" />
+  <Project Path="PetCare.Modules/Identity/PetCare.Modules.Identity.csproj" />
+  <Project Path="PetCare.Modules/Pets/PetCare.Modules.Pets.csproj" />
+  <Project Path="PetCare.Modules/Providers/PetCare.Modules.Providers.csproj" />
+  <Project Path="PetCare.Modules/Services/PetCare.Modules.Services.csproj" />
+  <Project Path="PetCare.Modules/Booking/PetCare.Modules.Booking.csproj" />
+  <Project Path="PetCare.Modules/Billing/PetCare.Modules.Billing.csproj" />
+  <Project Path="PetCare.Modules/Promotions/PetCare.Modules.Promotions.csproj" />
+  <Project Path="PetCare.BuildingBlocks/PetCare.BuildingBlocks.csproj" />
 </Solution>

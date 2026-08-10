@@ -3,7 +3,13 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authorization;
 using System.Security.Claims;
 using PetCare.Api.DTOs;
-using PetCare.Core.Entities;
+using PetCare.Modules.Identity.Domain;
+using PetCare.Modules.Pets.Domain;
+using PetCare.Modules.Providers.Domain;
+using PetCare.Modules.Services.Domain;
+using PetCare.Modules.Booking.Domain;
+using PetCare.Modules.Billing.Domain;
+using PetCare.Modules.Promotions.Domain;
 using PetCare.Core.Interfaces;
 using PetCare.Infrastructure.Data;
 
@@ -303,3 +309,4 @@ public class ServiceBookingsController : ControllerBase
         return _context.ServiceBookings.Any(e => e.Id == id);
     }
 }
+

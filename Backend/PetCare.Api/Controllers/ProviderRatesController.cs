@@ -2,7 +2,13 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authorization;
 using System.Security.Claims;
-using PetCare.Core.Entities;
+using PetCare.Modules.Identity.Domain;
+using PetCare.Modules.Pets.Domain;
+using PetCare.Modules.Providers.Domain;
+using PetCare.Modules.Services.Domain;
+using PetCare.Modules.Booking.Domain;
+using PetCare.Modules.Billing.Domain;
+using PetCare.Modules.Promotions.Domain;
 using PetCare.Infrastructure.Data;
 
 namespace PetCare.Api.Controllers;
@@ -63,3 +69,4 @@ public class ProviderServiceRateDto
     public ServiceType ServiceType { get; set; }
     public decimal Rate { get; set; }
 }
+

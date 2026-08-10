@@ -22,6 +22,13 @@
   <ItemGroup>
     <ProjectReference Include="..\PetCare.Core\PetCare.Core.csproj" />
     <ProjectReference Include="..\PetCare.Infrastructure\PetCare.Infrastructure.csproj" />
+    <ProjectReference Include="..\PetCare.Modules\Identity\PetCare.Modules.Identity.csproj" />
+    <ProjectReference Include="..\PetCare.Modules\Pets\PetCare.Modules.Pets.csproj" />
+    <ProjectReference Include="..\PetCare.Modules\Providers\PetCare.Modules.Providers.csproj" />
+    <ProjectReference Include="..\PetCare.Modules\Services\PetCare.Modules.Services.csproj" />
+    <ProjectReference Include="..\PetCare.Modules\Booking\PetCare.Modules.Booking.csproj" />
+    <ProjectReference Include="..\PetCare.Modules\Billing\PetCare.Modules.Billing.csproj" />
+    <ProjectReference Include="..\PetCare.Modules\Promotions\PetCare.Modules.Promotions.csproj" />
   </ItemGroup>
 
 </Project>

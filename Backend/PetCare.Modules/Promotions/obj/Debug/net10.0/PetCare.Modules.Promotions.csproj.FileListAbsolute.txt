@@ -1,0 +1,6 @@
+D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.Modules\Promotions\obj\Debug\net10.0\PetCare.Modules.Promotions.csproj.AssemblyReference.cache
+D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.Modules\Promotions\obj\Debug\net10.0\PetCare.Modules.Promotions.GeneratedMSBuildEditorConfig.editorconfig
+D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.Modules\Promotions\obj\Debug\net10.0\PetCare.Modules.Promotions.AssemblyInfoInputs.cache
+D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.Modules\Promotions\obj\Debug\net10.0\PetCare.Modules.Promotions.AssemblyInfo.cs
+D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.Modules\Promotions\obj\Debug\net10.0\PetCare.Modules.Promotions.csproj.CoreCompileInputs.cache
+D:\Desarrollo\Personal\petcare-home-services\Backend\PetCare.Modules\Promotions\obj\Debug\net10.0\PetCare.Modules.Promotions.sourcelink.json
