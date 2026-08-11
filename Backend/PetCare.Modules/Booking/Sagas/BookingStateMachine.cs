@@ -37,26 +37,26 @@ public class BookingStateMachine : MassTransitStateMachine<BookingState>
                     context.Saga.TotalAmount = context.Message.Price;
                     context.Saga.CreatedAt = DateTime.UtcNow;
                 })
-                .SendAsync(new Uri("queue:process-payment-queue"), context => context.Init<ProcessPaymentCommand>(new ProcessPaymentCommand(context.Saga.CorrelationId, context.Saga.TotalAmount)))
+                .Send(new Uri("queue:process-payment-queue"), context => new ProcessPaymentCommand(context.Saga.CorrelationId, context.Saga.TotalAmount))
                 .TransitionTo(AwaitingPayment)
         );
 
         During(AwaitingPayment,
             When(PaymentProcessed)
-                .SendAsync(new Uri("queue:reserve-provider-slot-queue"), context => context.Init<ReserveProviderSlotCommand>(new ReserveProviderSlotCommand(context.Saga.CorrelationId, Guid.NewGuid(), DateTime.UtcNow))) 
+                .Send(new Uri("queue:reserve-provider-slot-queue"), context => new ReserveProviderSlotCommand(context.Saga.CorrelationId, Guid.NewGuid(), DateTime.UtcNow))
                 .TransitionTo(AwaitingProvider),
             When(PaymentFailed)
-                .PublishAsync(context => context.Init<BookingCancelledEvent>(new BookingCancelledEvent(context.Saga.BookingId, context.Saga.CorrelationId)))
+                .Publish(context => new BookingCancelledEvent(context.Saga.BookingId, context.Saga.CorrelationId))
                 .TransitionTo(Cancelled)
         );
 
         During(AwaitingProvider,
             When(ProviderSlotReserved)
-                .PublishAsync(context => context.Init<BookingConfirmedEvent>(new BookingConfirmedEvent(context.Saga.BookingId, context.Saga.CorrelationId)))
+                .Publish(context => new BookingConfirmedEvent(context.Saga.BookingId, context.Saga.CorrelationId))
                 .TransitionTo(Confirmed),
             When(ProviderSlotReservationFailed)
-                .SendAsync(new Uri("queue:refund-payment-queue"), context => context.Init<RefundPaymentCommand>(new RefundPaymentCommand(context.Saga.CorrelationId, context.Saga.TotalAmount)))
-                .PublishAsync(context => context.Init<BookingCancelledEvent>(new BookingCancelledEvent(context.Saga.BookingId, context.Saga.CorrelationId)))
+                .Send(new Uri("queue:refund-payment-queue"), context => new RefundPaymentCommand(context.Saga.CorrelationId, context.Saga.TotalAmount))
+                .Publish(context => new BookingCancelledEvent(context.Saga.BookingId, context.Saga.CorrelationId))
                 .TransitionTo(Cancelled)
         );
     }
