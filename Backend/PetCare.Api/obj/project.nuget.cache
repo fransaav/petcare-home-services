@@ -1,14 +1,15 @@
 {
   "version": 2,
-  "dgSpecHash": "htp0coqqpP4=",
+  "dgSpecHash": "gmbprGvRxVc=",
   "success": true,
   "projectFilePath": "C:\\_Source\\Franco\\pet-care-services\\Backend\\PetCare.Api\\PetCare.Api.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\franc\\.nuget\\packages\\azure.core\\1.47.1\\azure.core.1.47.1.nupkg.sha512",
     "C:\\Users\\franc\\.nuget\\packages\\azure.identity\\1.14.2\\azure.identity.1.14.2.nupkg.sha512",
     "C:\\Users\\franc\\.nuget\\packages\\humanizer.core\\2.14.1\\humanizer.core.2.14.1.nupkg.sha512",
-    "C:\\Users\\franc\\.nuget\\packages\\masstransit\\8.3.1\\masstransit.8.3.1.nupkg.sha512",
-    "C:\\Users\\franc\\.nuget\\packages\\masstransit.abstractions\\8.3.1\\masstransit.abstractions.8.3.1.nupkg.sha512",
+    "C:\\Users\\franc\\.nuget\\packages\\masstransit\\9.2.0\\masstransit.9.2.0.nupkg.sha512",
+    "C:\\Users\\franc\\.nuget\\packages\\masstransit.abstractions\\9.2.0\\masstransit.abstractions.9.2.0.nupkg.sha512",
+    "C:\\Users\\franc\\.nuget\\packages\\masstransit.entityframeworkcore\\9.2.0\\masstransit.entityframeworkcore.9.2.0.nupkg.sha512",
     "C:\\Users\\franc\\.nuget\\packages\\masstransit.rabbitmq\\8.3.1\\masstransit.rabbitmq.8.3.1.nupkg.sha512",
     "C:\\Users\\franc\\.nuget\\packages\\microsoft.aspnetcore.identity.entityframeworkcore\\10.0.10\\microsoft.aspnetcore.identity.entityframeworkcore.10.0.10.nupkg.sha512",
     "C:\\Users\\franc\\.nuget\\packages\\microsoft.aspnetcore.openapi\\10.0.10\\microsoft.aspnetcore.openapi.10.0.10.nupkg.sha512",

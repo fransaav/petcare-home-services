@@ -81,9 +81,15 @@ Rel_D(promotionsDb, db, "TCP", "Schema: promotions")
 Rel_D(billingLogic, paymentGateway, "Sends transactions", "API")
 Rel_D(bookingLogic, notificationService, "Triggers", "API")
 
-' Asynchronous Events
-Rel_R(bookingLogic, msgBroker, "Publishes [BookingCreatedEvent]", "AMQP")
-Rel_L(msgBroker, billingLogic, "Consumes [BookingCreatedEvent]", "AMQP")
+' Asynchronous Events (Saga Orchestration)
+Rel_R(bookingLogic, msgBroker, "Publishes [BookingCreatedEvent]\nPublishes [BookingConfirmedEvent/CancelledEvent]", "AMQP")
+Rel_L(msgBroker, bookingLogic, "Consumes [BookingConfirmedEvent/CancelledEvent]", "AMQP")
+
+Rel_R(msgBroker, billingLogic, "Sends [ProcessPaymentCommand / RefundPaymentCommand]", "AMQP")
+Rel_L(billingLogic, msgBroker, "Publishes [PaymentProcessedEvent / PaymentFailedEvent]", "AMQP")
+
+Rel_R(msgBroker, providersLogic, "Sends [ReserveProviderSlotCommand]", "AMQP")
+Rel_L(providersLogic, msgBroker, "Publishes [ProviderSlotReservedEvent / FailedEvent]", "AMQP")
 
 SHOW_LEGEND()
 @enduml

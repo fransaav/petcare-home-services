@@ -40,7 +40,19 @@ builder.Services.AddMassTransit(x =>
     x.SetEndpointNameFormatter(new CustomEndpointNameFormatter());
 
     // Register consumers
-    x.AddConsumer<BookingCreatedEventConsumer>();
+    x.AddConsumer<ProcessPaymentCommandConsumer>();
+    x.AddConsumer<RefundPaymentCommandConsumer>();
+    x.AddConsumer<PetCare.Modules.Providers.Application.Consumers.ReserveProviderSlotCommandConsumer>();
+    x.AddConsumer<PetCare.Modules.Booking.Application.Consumers.BookingConfirmedEventConsumer>();
+    x.AddConsumer<PetCare.Modules.Booking.Application.Consumers.BookingCancelledEventConsumer>();
+
+    // Register Saga
+    x.AddSagaStateMachine<PetCare.Modules.Booking.Sagas.BookingStateMachine, PetCare.Modules.Booking.Sagas.BookingState>()
+        .EntityFrameworkRepository(r =>
+        {
+            r.ExistingDbContext<BookingModuleDbContext>();
+            r.UseSqlServer();
+        });
 
     x.UsingRabbitMq((context, cfg) =>
     {

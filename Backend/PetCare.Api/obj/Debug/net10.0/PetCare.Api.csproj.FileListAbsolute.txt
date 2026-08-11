@@ -366,3 +366,4 @@ C:\_Source\Franco\pet-care-services\Backend\PetCare.Api\bin\Debug\net10.0\PetCar
 C:\_Source\Franco\pet-care-services\Backend\PetCare.Api\bin\Debug\net10.0\PetCare.Modules.Billing.pdb
 C:\_Source\Franco\pet-care-services\Backend\PetCare.Api\bin\Debug\net10.0\PetCare.Modules.Promotions.pdb
 C:\_Source\Franco\pet-care-services\Backend\PetCare.Api\bin\Debug\net10.0\PetCare.BuildingBlocks.pdb
+C:\_Source\Franco\pet-care-services\Backend\PetCare.Api\bin\Debug\net10.0\MassTransit.EntityFrameworkCoreIntegration.dll

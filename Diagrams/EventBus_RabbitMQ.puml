@@ -2,33 +2,55 @@
 !theme plain
 skinparam componentStyle rectangle
 
-title Event Bus Implementation (RabbitMQ & MassTransit)
+title Saga Orchestration Implementation (MassTransit State Machine)
 
-package "Message Sender" {
-    component "Booking Module\n(Origin)" as booking
-    note right of booking : Publishes\nBookingCreatedEvent
+package "PetCare.Modules.Booking" {
+    component "Booking Controller" as booking
+    component "BookingStateMachine\n(Saga Orchestrator)" as saga
+    component "Booking Consumers" as bookingConsumers
 }
 
-node "RabbitMQ Server (Container)" as rabbitmq #LightGreen {
-    queue "Exchange\nBookingCreatedEvent" as exchange #LightBlue
-    queue "booking-created-queue" as qBilling #LightBlue
-    queue "booking-created-queue_error" as qError #LightCoral
+node "RabbitMQ Server" as rabbitmq #LightGreen {
+    queue "booking-state-machine" as qSaga #LightBlue
+    queue "process-payment-queue" as qPayment #LightBlue
+    queue "refund-payment-queue" as qRefund #LightBlue
+    queue "reserve-provider-slot-queue" as qProvider #LightBlue
+    queue "booking-confirmed-queue" as qConfirmed #LightBlue
+    queue "booking-cancelled-queue" as qCancelled #LightBlue
     
-    exchange -down-> qBilling : routes
+    note right of qSaga: Consumes Domain Events
 }
 
-package "Message Receivers" {
-    component "Billing Module\n(Consumer)" as billing
-    note right of billing : Subscribes to\nBookingCreatedEvent
+package "PetCare.Modules.Billing" {
+    component "Billing Consumers" as billing
 }
 
-booking -right-> exchange : publish
-qBilling -right-> billing : consume (subscribe)
+package "PetCare.Modules.Providers" {
+    component "Providers Consumers" as providers
+}
 
-' Optional future receiver to match the image's "Microservice B"
-' queue "booking-created-queue (Promotions)" as qPromotions #LightBlue
-' component "Promotions Module" as promotions
-' exchange -down-> qPromotions : routes
-' qPromotions -right-> promotions : consume
+' Flow 1: Create
+booking -down-> rabbitmq : Publish [BookingCreatedEvent]
+rabbitmq -up-> saga : Consumes (via qSaga)
+
+' Flow 2: Payment
+saga -down-> qPayment : Send [ProcessPaymentCommand]
+qPayment -down-> billing : Consumes
+billing -up-> rabbitmq : Publish [PaymentProcessedEvent / FailedEvent]
+rabbitmq -up-> saga : Consumes (via qSaga)
+
+' Flow 3: Provider Reservation
+saga -down-> qProvider : Send [ReserveProviderSlotCommand]
+qProvider -down-> providers : Consumes
+providers -up-> rabbitmq : Publish [ProviderSlotReservedEvent / FailedEvent]
+rabbitmq -up-> saga : Consumes (via qSaga)
+
+' Compensation
+saga -down-> qRefund : Send [RefundPaymentCommand] (on failure)
+qRefund -down-> billing : Consumes
+
+' Final state notification
+saga -up-> rabbitmq : Publish [BookingConfirmedEvent / CancelledEvent]
+rabbitmq -up-> bookingConsumers : Consumes (via qConfirmed/qCancelled)
 
 @enduml

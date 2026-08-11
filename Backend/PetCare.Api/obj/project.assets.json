@@ -51,31 +51,48 @@
           }
         }
       },
-      "MassTransit/8.3.1": {
+      "MassTransit/9.2.0": {
         "type": "package",
         "dependencies": {
-          "MassTransit.Abstractions": "8.3.1"
+          "MassTransit.Abstractions": "9.2.0"
         },
         "compile": {
-          "lib/net8.0/MassTransit.dll": {
+          "lib/net10.0/MassTransit.dll": {
             "related": ".xml"
           }
         },
         "runtime": {
-          "lib/net8.0/MassTransit.dll": {
+          "lib/net10.0/MassTransit.dll": {
             "related": ".xml"
           }
         }
       },
-      "MassTransit.Abstractions/8.3.1": {
+      "MassTransit.Abstractions/9.2.0": {
         "type": "package",
         "compile": {
-          "lib/net8.0/MassTransit.Abstractions.dll": {
+          "lib/net10.0/MassTransit.Abstractions.dll": {
             "related": ".xml"
           }
         },
         "runtime": {
-          "lib/net8.0/MassTransit.Abstractions.dll": {
+          "lib/net10.0/MassTransit.Abstractions.dll": {
+            "related": ".xml"
+          }
+        }
+      },
+      "MassTransit.EntityFrameworkCore/9.2.0": {
+        "type": "package",
+        "dependencies": {
+          "MassTransit": "9.2.0",
+          "Microsoft.EntityFrameworkCore.Relational": "10.0.0"
+        },
+        "compile": {
+          "lib/net10.0/MassTransit.EntityFrameworkCoreIntegration.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net10.0/MassTransit.EntityFrameworkCoreIntegration.dll": {
             "related": ".xml"
           }
         }
@@ -1218,7 +1235,9 @@
         "type": "project",
         "framework": ".NETCoreApp,Version=v10.0",
         "dependencies": {
+          "MassTransit.EntityFrameworkCore": "9.2.0",
           "Microsoft.EntityFrameworkCore": "10.0.10",
+          "Microsoft.EntityFrameworkCore.SqlServer": "10.0.10",
           "PetCare.BuildingBlocks": "1.0.0"
         },
         "compile": {
@@ -1360,45 +1379,68 @@
         "logo.png"
       ]
     },
-    "MassTransit/8.3.1": {
-      "sha512": "FIwFSv3KbPCCtJ/lmLrjvOXViWHNIozewwtF3pknMPLczFdd2AgNxWMH/BXhO1HQhdStmiu72qEs/jxLIPXBKQ==",
+    "MassTransit/9.2.0": {
+      "sha512": "jPzXSKh1h+zSLHNoI2EadZuqml+pSk2B7pB4S7ylaCdLRqYlImBgZNyzkTNK1PGeP4/w0LGTjNY6q0r4rd+bzA==",
       "type": "package",
-      "path": "masstransit/8.3.1",
+      "path": "masstransit/9.2.0",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
         "NuGet.README.md",
+        "lib/net10.0/MassTransit.dll",
+        "lib/net10.0/MassTransit.xml",
         "lib/net472/MassTransit.dll",
         "lib/net472/MassTransit.xml",
-        "lib/net6.0/MassTransit.dll",
-        "lib/net6.0/MassTransit.xml",
         "lib/net8.0/MassTransit.dll",
         "lib/net8.0/MassTransit.xml",
+        "lib/net9.0/MassTransit.dll",
+        "lib/net9.0/MassTransit.xml",
         "lib/netstandard2.0/MassTransit.dll",
         "lib/netstandard2.0/MassTransit.xml",
-        "masstransit.8.3.1.nupkg.sha512",
+        "masstransit.9.2.0.nupkg.sha512",
         "masstransit.nuspec",
         "mt-logo-small.png"
       ]
     },
-    "MassTransit.Abstractions/8.3.1": {
-      "sha512": "gNZAYPaWOBnok6VGZEha3MJfhAhyDZ3LDE4RoYzAlNVEofygk8l5Ri8e1tncf46pNPfn4/pFJiwSkzBMaGkUiA==",
+    "MassTransit.Abstractions/9.2.0": {
+      "sha512": "9nMSgeU4sH/1P1MZFQiZ78K/DNk9l1iSCMJi+iH1JNFMuNkvr1xpSc5HkmbARK+dyFe6yUJkD8o16T+UoM+VyA==",
       "type": "package",
-      "path": "masstransit.abstractions/8.3.1",
+      "path": "masstransit.abstractions/9.2.0",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
         "NuGet.README.md",
+        "lib/net10.0/MassTransit.Abstractions.dll",
+        "lib/net10.0/MassTransit.Abstractions.xml",
         "lib/net472/MassTransit.Abstractions.dll",
         "lib/net472/MassTransit.Abstractions.xml",
-        "lib/net6.0/MassTransit.Abstractions.dll",
-        "lib/net6.0/MassTransit.Abstractions.xml",
         "lib/net8.0/MassTransit.Abstractions.dll",
         "lib/net8.0/MassTransit.Abstractions.xml",
+        "lib/net9.0/MassTransit.Abstractions.dll",
+        "lib/net9.0/MassTransit.Abstractions.xml",
         "lib/netstandard2.0/MassTransit.Abstractions.dll",
         "lib/netstandard2.0/MassTransit.Abstractions.xml",
-        "masstransit.abstractions.8.3.1.nupkg.sha512",
+        "masstransit.abstractions.9.2.0.nupkg.sha512",
         "masstransit.abstractions.nuspec",
+        "mt-logo-small.png"
+      ]
+    },
+    "MassTransit.EntityFrameworkCore/9.2.0": {
+      "sha512": "Fm9MDAB/qoXv17s2HmE/UmrA1lCJSbb40Suw8gdjBI0huIzkQmygYbNqOqzB9ryxKa9I/V9Xjn90YLHfrjGmBg==",
+      "type": "package",
+      "path": "masstransit.entityframeworkcore/9.2.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "NuGet.README.md",
+        "lib/net10.0/MassTransit.EntityFrameworkCoreIntegration.dll",
+        "lib/net10.0/MassTransit.EntityFrameworkCoreIntegration.xml",
+        "lib/net8.0/MassTransit.EntityFrameworkCoreIntegration.dll",
+        "lib/net8.0/MassTransit.EntityFrameworkCoreIntegration.xml",
+        "lib/net9.0/MassTransit.EntityFrameworkCoreIntegration.dll",
+        "lib/net9.0/MassTransit.EntityFrameworkCoreIntegration.xml",
+        "masstransit.entityframeworkcore.9.2.0.nupkg.sha512",
+        "masstransit.entityframeworkcore.nuspec",
         "mt-logo-small.png"
       ]
     },
@@ -3547,6 +3589,7 @@
   },
   "projectFileDependencyGroups": {
     "net10.0": [
+      "MassTransit.EntityFrameworkCore >= 9.2.0",
       "MassTransit.RabbitMQ >= 8.3.1",
       "Microsoft.AspNetCore.OpenApi >= 10.0.10",
       "Microsoft.EntityFrameworkCore.Design >= 10.0.10",
@@ -3643,6 +3686,10 @@
         "framework": "net10.0",
         "targetAlias": "net10.0",
         "dependencies": {
+          "MassTransit.EntityFrameworkCore": {
+            "target": "Package",
+            "version": "[9.2.0, )"
+          },
           "MassTransit.RabbitMQ": {
             "target": "Package",
             "version": "[8.3.1, )"

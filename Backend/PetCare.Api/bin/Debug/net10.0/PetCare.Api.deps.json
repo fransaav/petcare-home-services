@@ -8,6 +8,7 @@
     ".NETCoreApp,Version=v10.0": {
       "PetCare.Api/1.0.0": {
         "dependencies": {
+          "MassTransit.EntityFrameworkCore": "9.2.0",
           "MassTransit.RabbitMQ": "8.3.1",
           "Microsoft.AspNetCore.OpenApi": "10.0.10",
           "Microsoft.EntityFrameworkCore.Design": "10.0.10",
@@ -60,28 +61,40 @@
           }
         }
       },
-      "MassTransit/8.3.1": {
+      "MassTransit/9.2.0": {
         "dependencies": {
-          "MassTransit.Abstractions": "8.3.1"
+          "MassTransit.Abstractions": "9.2.0"
         },
         "runtime": {
-          "lib/net8.0/MassTransit.dll": {
-            "assemblyVersion": "8.3.1.0",
-            "fileVersion": "8.3.1.0"
+          "lib/net10.0/MassTransit.dll": {
+            "assemblyVersion": "9.2.0.0",
+            "fileVersion": "9.2.0.0"
           }
         }
       },
-      "MassTransit.Abstractions/8.3.1": {
+      "MassTransit.Abstractions/9.2.0": {
         "runtime": {
-          "lib/net8.0/MassTransit.Abstractions.dll": {
-            "assemblyVersion": "8.3.1.0",
-            "fileVersion": "8.3.1.0"
+          "lib/net10.0/MassTransit.Abstractions.dll": {
+            "assemblyVersion": "9.2.0.0",
+            "fileVersion": "9.2.0.0"
+          }
+        }
+      },
+      "MassTransit.EntityFrameworkCore/9.2.0": {
+        "dependencies": {
+          "MassTransit": "9.2.0",
+          "Microsoft.EntityFrameworkCore.Relational": "10.0.10"
+        },
+        "runtime": {
+          "lib/net10.0/MassTransit.EntityFrameworkCoreIntegration.dll": {
+            "assemblyVersion": "9.2.0.0",
+            "fileVersion": "9.2.0.0"
           }
         }
       },
       "MassTransit.RabbitMQ/8.3.1": {
         "dependencies": {
-          "MassTransit": "8.3.1",
+          "MassTransit": "9.2.0",
           "RabbitMQ.Client": "6.8.1"
         },
         "runtime": {
@@ -836,7 +849,7 @@
       },
       "PetCare.BuildingBlocks/1.0.0": {
         "dependencies": {
-          "MassTransit": "8.3.1",
+          "MassTransit": "9.2.0",
           "Microsoft.EntityFrameworkCore.Relational": "10.0.10"
         },
         "runtime": {
@@ -881,7 +894,9 @@
       },
       "PetCare.Modules.Booking/1.0.0": {
         "dependencies": {
+          "MassTransit.EntityFrameworkCore": "9.2.0",
           "Microsoft.EntityFrameworkCore": "10.0.10",
+          "Microsoft.EntityFrameworkCore.SqlServer": "10.0.10",
           "PetCare.BuildingBlocks": "1.0.0"
         },
         "runtime": {
@@ -981,19 +996,26 @@
       "path": "humanizer.core/2.14.1",
       "hashPath": "humanizer.core.2.14.1.nupkg.sha512"
     },
-    "MassTransit/8.3.1": {
+    "MassTransit/9.2.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-FIwFSv3KbPCCtJ/lmLrjvOXViWHNIozewwtF3pknMPLczFdd2AgNxWMH/BXhO1HQhdStmiu72qEs/jxLIPXBKQ==",
-      "path": "masstransit/8.3.1",
-      "hashPath": "masstransit.8.3.1.nupkg.sha512"
+      "sha512": "sha512-jPzXSKh1h+zSLHNoI2EadZuqml+pSk2B7pB4S7ylaCdLRqYlImBgZNyzkTNK1PGeP4/w0LGTjNY6q0r4rd+bzA==",
+      "path": "masstransit/9.2.0",
+      "hashPath": "masstransit.9.2.0.nupkg.sha512"
     },
-    "MassTransit.Abstractions/8.3.1": {
+    "MassTransit.Abstractions/9.2.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-gNZAYPaWOBnok6VGZEha3MJfhAhyDZ3LDE4RoYzAlNVEofygk8l5Ri8e1tncf46pNPfn4/pFJiwSkzBMaGkUiA==",
-      "path": "masstransit.abstractions/8.3.1",
-      "hashPath": "masstransit.abstractions.8.3.1.nupkg.sha512"
+      "sha512": "sha512-9nMSgeU4sH/1P1MZFQiZ78K/DNk9l1iSCMJi+iH1JNFMuNkvr1xpSc5HkmbARK+dyFe6yUJkD8o16T+UoM+VyA==",
+      "path": "masstransit.abstractions/9.2.0",
+      "hashPath": "masstransit.abstractions.9.2.0.nupkg.sha512"
+    },
+    "MassTransit.EntityFrameworkCore/9.2.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-Fm9MDAB/qoXv17s2HmE/UmrA1lCJSbb40Suw8gdjBI0huIzkQmygYbNqOqzB9ryxKa9I/V9Xjn90YLHfrjGmBg==",
+      "path": "masstransit.entityframeworkcore/9.2.0",
+      "hashPath": "masstransit.entityframeworkcore.9.2.0.nupkg.sha512"
     },
     "MassTransit.RabbitMQ/8.3.1": {
       "type": "package",
