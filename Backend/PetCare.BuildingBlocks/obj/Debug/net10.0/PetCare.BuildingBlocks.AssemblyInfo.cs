@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PetCare.BuildingBlocks")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3f7a122e3b7ddc4523efb938fcad7a71b48f3d87")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fdffb495ae4bd2b0835f2cf17533df9e6062c476")]
 [assembly: System.Reflection.AssemblyProductAttribute("PetCare.BuildingBlocks")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PetCare.BuildingBlocks")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

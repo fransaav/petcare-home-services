@@ -1,18 +1,19 @@
 @startuml
 !include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
 
-title Component Diagram (Level 3) - PetCare Modular Monolith (Sesión III)
+title Component Diagram (Level 3) - PetCare Distributed Architecture (Sesión VI)
 
 ' Containers and External Systems
 Container(web_app, "Web Application (SPA)", "Vue 3", "Client application that consumes the API.")
-ContainerDb(db, "Database", "Microsoft SQL Server", "Stores business data using separated schemas per module.")
-ContainerQueue(msgBroker, "Event Bus", "RabbitMQ / MassTransit", "Handles async domain events between modules.")
+ContainerDb(db, "Core Database", "Microsoft SQL Server", "Stores business data using separated schemas per module.")
+ContainerDb(billing_db, "Billing Database", "Microsoft SQL Server", "Database PetCare_BillingDb.")
+ContainerQueue(msgBroker, "Event Bus", "RabbitMQ / MassTransit", "Handles async domain events between modules/services.")
 
 System_Ext(paymentGateway, "Payment Gateway", "Stripe")
 System_Ext(notificationService, "Notifications", "SendGrid")
 
 ' Modular Monolith Boundary
-Container_Boundary(api, "API Backend (Modular Monolith)") {
+Container_Boundary(api, "Core Backend (Monolith)") {
     
     Component(apiHost, "PetCare.Api", "ASP.NET Core", "Hosts the application, registers IoC, exposes endpoints and delegates to modules.")
 
@@ -38,11 +39,6 @@ Container_Boundary(api, "API Backend (Modular Monolith)") {
             Component(bookingDb, "BookingDbContext", "EF Core", "Schema: booking")
         }
         
-        Boundary(mBilling, "Billing") {
-            Component(billingLogic, "Billing Module", ".NET Class Library", "Domain & Application logic for Payments.")
-            Component(billingDb, "BillingDbContext", "EF Core", "Schema: billing")
-        }
-        
         Boundary(mPromotions, "Promotions") {
             Component(promotionsLogic, "Promotions Module", ".NET Class Library", "Domain & Application logic for Marketing.")
             Component(promotionsDb, "PromotionsDbContext", "EF Core", "Schema: promotions")
@@ -50,23 +46,33 @@ Container_Boundary(api, "API Backend (Modular Monolith)") {
     }
 }
 
+' Billing Microservice Boundary
+Container_Boundary(billingApiContainer, "Billing Microservice") {
+    Component(billingApiHost, "PetCare.Services.Billing.Api", "ASP.NET Core", "Independent Web API for Billing.")
+    Component(billingLogic, "Billing Module", ".NET Class Library", "Domain & Application logic for Payments.")
+    Component(billingDbContext, "BillingModuleDbContext", "EF Core", "Connected to PetCare_BillingDb.")
+}
+
 ' Relationships - Client to API
 Rel_D(web_app, apiHost, "Calls", "JSON/HTTPS")
+Rel_D(web_app, billingApiHost, "Calls", "JSON/HTTPS")
 
 ' API Host delegates to Modules
 Rel_D(apiHost, identityLogic, "Delegates to")
 Rel_D(apiHost, petsLogic, "Delegates to")
 Rel_D(apiHost, providersLogic, "Delegates to")
 Rel_D(apiHost, bookingLogic, "Delegates to")
-Rel_D(apiHost, billingLogic, "Delegates to")
 Rel_D(apiHost, promotionsLogic, "Delegates to")
+
+Rel_D(billingApiHost, billingLogic, "Delegates to")
+Rel_D(billingLogic, billingDbContext, "Reads/Writes")
+Rel_D(billingDbContext, billing_db, "TCP", "Logical DB")
 
 ' Modules to their isolated DbContexts
 Rel_D(identityLogic, identityDb, "Reads/Writes")
 Rel_D(petsLogic, petsDb, "Reads/Writes")
 Rel_D(providersLogic, providersDb, "Reads/Writes")
 Rel_D(bookingLogic, bookingDb, "Reads/Writes")
-Rel_D(billingLogic, billingDb, "Reads/Writes")
 Rel_D(promotionsLogic, promotionsDb, "Reads/Writes")
 
 ' DbContexts to Physical Database (Isolated Schemas)
@@ -74,7 +80,6 @@ Rel_D(identityDb, db, "TCP", "Schema: identity")
 Rel_D(petsDb, db, "TCP", "Schema: pets")
 Rel_D(providersDb, db, "TCP", "Schema: providers")
 Rel_D(bookingDb, db, "TCP", "Schema: booking")
-Rel_D(billingDb, db, "TCP", "Schema: billing")
 Rel_D(promotionsDb, db, "TCP", "Schema: promotions")
 
 ' Integrations

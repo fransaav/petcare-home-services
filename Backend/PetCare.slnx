@@ -7,7 +7,7 @@
   <Project Path="PetCare.Modules/Providers/PetCare.Modules.Providers.csproj" />
   <Project Path="PetCare.Modules/Services/PetCare.Modules.Services.csproj" />
   <Project Path="PetCare.Modules/Booking/PetCare.Modules.Booking.csproj" />
-  <Project Path="PetCare.Modules/Billing/PetCare.Modules.Billing.csproj" />
+  <Project Path="PetCare.Services.Billing.Api/PetCare.Services.Billing.Api.csproj" />
   <Project Path="PetCare.Modules/Promotions/PetCare.Modules.Promotions.csproj" />
   <Project Path="PetCare.BuildingBlocks/PetCare.BuildingBlocks.csproj" />
 </Solution>

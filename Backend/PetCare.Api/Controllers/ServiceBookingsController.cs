@@ -7,7 +7,7 @@ using PetCare.Modules.Booking.Domain;
 using PetCare.Modules.Promotions.Domain;
 using PetCare.Core.Interfaces;
 using PetCare.Modules.Booking.Infrastructure;
-using PetCare.Modules.Billing.Infrastructure;
+
 using PetCare.Modules.Providers.Infrastructure;
 using PetCare.Modules.Promotions.Infrastructure;
 using PetCare.BuildingBlocks.Enums;
@@ -22,7 +22,7 @@ namespace PetCare.Api.Controllers;
 public class ServiceBookingsController : ControllerBase
 {
     private readonly BookingModuleDbContext _bookingContext;
-    private readonly BillingModuleDbContext _billingContext;
+
     private readonly ProvidersModuleDbContext _providersContext;
     private readonly PromotionsModuleDbContext _promotionsContext;
     private readonly INotificationService _notificationService;
@@ -30,14 +30,14 @@ public class ServiceBookingsController : ControllerBase
 
     public ServiceBookingsController(
         BookingModuleDbContext bookingContext, 
-        BillingModuleDbContext billingContext,
+
         ProvidersModuleDbContext providersContext,
         PromotionsModuleDbContext promotionsContext,
         INotificationService notificationService,
         IPublishEndpoint publishEndpoint)
     {
         _bookingContext = bookingContext;
-        _billingContext = billingContext;
+
         _providersContext = providersContext;
         _promotionsContext = promotionsContext;
         _notificationService = notificationService;
@@ -64,9 +64,7 @@ public class ServiceBookingsController : ControllerBase
         var bookings = await query.ToListAsync();
         
         var bookingIds = bookings.Select(b => b.Id).ToList();
-        var payments = await _billingContext.Payments
-            .Where(p => bookingIds.Contains(p.ServiceBookingId))
-            .ToListAsync();
+
 
         var response = bookings.Select(b => new ServiceBookingResponseDto
         {
@@ -86,11 +84,7 @@ public class ServiceBookingsController : ControllerBase
             PetId = b.PetId,
             OwnerId = b.OwnerId,
             ProviderId = b.ProviderId,
-            PaymentStatus = payments
-                .Where(p => p.ServiceBookingId == b.Id)
-                .OrderByDescending(p => p.Date)
-                .Select(p => p.Status)
-                .FirstOrDefault() ?? "None"
+            PaymentStatus = "Unknown"
         });
 
         return Ok(response);
@@ -124,11 +118,7 @@ public class ServiceBookingsController : ControllerBase
             PetId = b.PetId,
             OwnerId = b.OwnerId,
             ProviderId = b.ProviderId,
-            PaymentStatus = await _billingContext.Payments
-                .Where(p => p.ServiceBookingId == b.Id)
-                .OrderByDescending(p => p.Date)
-                .Select(p => p.Status)
-                .FirstOrDefaultAsync() ?? "None"
+            PaymentStatus = "Unknown"
         };
 
         return response;

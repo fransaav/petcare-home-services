@@ -14,7 +14,6 @@
           "Microsoft.EntityFrameworkCore.Design": "10.0.10",
           "PetCare.Core": "1.0.0",
           "PetCare.Infrastructure": "1.0.0",
-          "PetCare.Modules.Billing": "1.0.0",
           "PetCare.Modules.Booking": "1.0.0",
           "PetCare.Modules.Identity": "1.0.0",
           "PetCare.Modules.Pets": "1.0.0",
@@ -880,18 +879,6 @@
           }
         }
       },
-      "PetCare.Modules.Billing/1.0.0": {
-        "dependencies": {
-          "Microsoft.EntityFrameworkCore": "10.0.10",
-          "PetCare.BuildingBlocks": "1.0.0"
-        },
-        "runtime": {
-          "PetCare.Modules.Billing.dll": {
-            "assemblyVersion": "1.0.0.0",
-            "fileVersion": "1.0.0.0"
-          }
-        }
-      },
       "PetCare.Modules.Booking/1.0.0": {
         "dependencies": {
           "MassTransit.EntityFrameworkCore": "9.2.0",
@@ -1350,11 +1337,6 @@
       "sha512": ""
     },
     "PetCare.Infrastructure/1.0.0": {
-      "type": "project",
-      "serviceable": false,
-      "sha512": ""
-    },
-    "PetCare.Modules.Billing/1.0.0": {
       "type": "project",
       "serviceable": false,
       "sha512": ""

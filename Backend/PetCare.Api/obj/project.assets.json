@@ -1217,20 +1217,6 @@
           "bin/placeholder/PetCare.Infrastructure.dll": {}
         }
       },
-      "PetCare.Modules.Billing/1.0.0": {
-        "type": "project",
-        "framework": ".NETCoreApp,Version=v10.0",
-        "dependencies": {
-          "Microsoft.EntityFrameworkCore": "10.0.10",
-          "PetCare.BuildingBlocks": "1.0.0"
-        },
-        "compile": {
-          "bin/placeholder/PetCare.Modules.Billing.dll": {}
-        },
-        "runtime": {
-          "bin/placeholder/PetCare.Modules.Billing.dll": {}
-        }
-      },
       "PetCare.Modules.Booking/1.0.0": {
         "type": "project",
         "framework": ".NETCoreApp,Version=v10.0",
@@ -3551,11 +3537,6 @@
       "path": "../PetCare.Infrastructure/PetCare.Infrastructure.csproj",
       "msbuildProject": "../PetCare.Infrastructure/PetCare.Infrastructure.csproj"
     },
-    "PetCare.Modules.Billing/1.0.0": {
-      "type": "project",
-      "path": "../PetCare.Modules/Billing/PetCare.Modules.Billing.csproj",
-      "msbuildProject": "../PetCare.Modules/Billing/PetCare.Modules.Billing.csproj"
-    },
     "PetCare.Modules.Booking/1.0.0": {
       "type": "project",
       "path": "../PetCare.Modules/Booking/PetCare.Modules.Booking.csproj",
@@ -3596,7 +3577,6 @@
       "Microsoft.EntityFrameworkCore.Tools >= 10.0.10",
       "PetCare.Core >= 1.0.0",
       "PetCare.Infrastructure >= 1.0.0",
-      "PetCare.Modules.Billing >= 1.0.0",
       "PetCare.Modules.Booking >= 1.0.0",
       "PetCare.Modules.Identity >= 1.0.0",
       "PetCare.Modules.Pets >= 1.0.0",
@@ -3644,9 +3624,6 @@
             },
             "C:\\_Source\\Franco\\pet-care-services\\Backend\\PetCare.Infrastructure\\PetCare.Infrastructure.csproj": {
               "projectPath": "C:\\_Source\\Franco\\pet-care-services\\Backend\\PetCare.Infrastructure\\PetCare.Infrastructure.csproj"
-            },
-            "C:\\_Source\\Franco\\pet-care-services\\Backend\\PetCare.Modules\\Billing\\PetCare.Modules.Billing.csproj": {
-              "projectPath": "C:\\_Source\\Franco\\pet-care-services\\Backend\\PetCare.Modules\\Billing\\PetCare.Modules.Billing.csproj"
             },
             "C:\\_Source\\Franco\\pet-care-services\\Backend\\PetCare.Modules\\Booking\\PetCare.Modules.Booking.csproj": {
               "projectPath": "C:\\_Source\\Franco\\pet-care-services\\Backend\\PetCare.Modules\\Booking\\PetCare.Modules.Booking.csproj"

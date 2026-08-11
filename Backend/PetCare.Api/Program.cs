@@ -6,11 +6,9 @@ using PetCare.Modules.Identity.Infrastructure;
 using PetCare.Modules.Pets.Infrastructure;
 using PetCare.Modules.Providers.Infrastructure;
 using PetCare.Modules.Booking.Infrastructure;
-using PetCare.Modules.Billing.Infrastructure;
 using PetCare.Modules.Promotions.Infrastructure;
 using PetCare.BuildingBlocks.Enums;
 using MassTransit;
-using PetCare.Modules.Billing.Application.Consumers;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -23,7 +21,6 @@ builder.Services.AddDbContext<IdentityModuleDbContext>(options => options.UseSql
 builder.Services.AddDbContext<PetsModuleDbContext>(options => options.UseSqlServer(connectionString));
 builder.Services.AddDbContext<ProvidersModuleDbContext>(options => options.UseSqlServer(connectionString));
 builder.Services.AddDbContext<BookingModuleDbContext>(options => options.UseSqlServer(connectionString));
-builder.Services.AddDbContext<BillingModuleDbContext>(options => options.UseSqlServer(connectionString));
 builder.Services.AddDbContext<PromotionsModuleDbContext>(options => options.UseSqlServer(connectionString));
 
 builder.Services.AddAuthorization();
@@ -40,8 +37,6 @@ builder.Services.AddMassTransit(x =>
     x.SetEndpointNameFormatter(new CustomEndpointNameFormatter());
 
     // Register consumers
-    x.AddConsumer<ProcessPaymentCommandConsumer>();
-    x.AddConsumer<RefundPaymentCommandConsumer>();
     x.AddConsumer<PetCare.Modules.Providers.Application.Consumers.ReserveProviderSlotCommandConsumer>();
     x.AddConsumer<PetCare.Modules.Booking.Application.Consumers.BookingConfirmedEventConsumer>();
     x.AddConsumer<PetCare.Modules.Booking.Application.Consumers.BookingCancelledEventConsumer>();

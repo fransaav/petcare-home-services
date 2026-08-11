@@ -10,9 +10,14 @@ Person(provider, "Provider", "Offers services and manages availability.")
 ' System Boundary
 System_Boundary(petcare, "Pet Care Services System") {
     Container(web_app, "Web Application (SPA)", "Vue 3, TypeScript, Vite", "Provides all Pet Care functionality to customers and providers through their web browser.")
-    Container(api, "API Backend (Modular Monolith)", ".NET 8, C#", "Provides Pet Care endpoints via JSON/HTTPS API. Segregated internally by Bounded Contexts.")
-    ContainerDb(db, "Database", "Microsoft SQL Server", "Stores information using logically separated schemas (e.g., identity, pets, booking).")
-    ContainerQueue(msgBroker, "Message Broker", "RabbitMQ", "Handles asynchronous event distribution between Bounded Contexts.")
+    
+    Container(api, "Core Backend (Monolith)", ".NET 10, C#", "Provides Pet Care endpoints (Booking, Pets, Providers, Promotions).")
+    ContainerDb(db, "Core Database", "Microsoft SQL Server", "Stores information for the Core Monolith.")
+    
+    Container(billing_api, "Billing Microservice", ".NET 10, C#", "Independent service for payment processing and billing.")
+    ContainerDb(billing_db, "Billing Database (PetCare_BillingDb)", "Microsoft SQL Server", "Isolated logical database for Billing.")
+
+    ContainerQueue(msgBroker, "Message Broker", "RabbitMQ", "Handles asynchronous event distribution between the Core Backend and Microservices.")
 }
 
 ' External Systems
@@ -26,11 +31,16 @@ Rel_D(provider, web_app, "Visits and uses", "HTTPS")
 
 ' Relationships - Internal to the System
 Rel_D(web_app, api, "Makes requests to", "JSON/HTTPS")
+Rel_D(web_app, billing_api, "Makes requests to", "JSON/HTTPS")
+
 Rel_D(api, db, "Reads from and writes to", "Entity Framework Core / TCP:1433")
+Rel_D(billing_api, billing_db, "Reads from and writes to", "Entity Framework Core / TCP:1433")
+
 Rel_R(api, msgBroker, "Publishes and subscribes to events", "AMQP")
+Rel_L(billing_api, msgBroker, "Publishes and subscribes to events", "AMQP")
 
 ' Relationships - From the API to External Systems
-Rel_R(api, paymentGateway, "Initiates transactions in", "JSON/HTTPS")
+Rel_R(billing_api, paymentGateway, "Initiates transactions in", "JSON/HTTPS")
 Rel_R(api, notificationService, "Triggers alerts in", "JSON/HTTPS")
 Rel_R(api, mapService, "Requests route data from", "JSON/HTTPS")
 
