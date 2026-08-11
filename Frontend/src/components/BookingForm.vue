@@ -99,11 +99,59 @@
     <v-card-actions class="pa-4 bg-surface">
       <div class="text-h6 font-weight-bold">Total estimado: ${{ booking.price.toFixed(2) }}</div>
       <v-spacer></v-spacer>
-      <v-btn color="primary" variant="flat" size="large" @click="submitBooking" :loading="loading">
+      <v-btn color="primary" variant="flat" size="large" @click="openPaymentSimulation" :disabled="booking.price === 0">
         Confirmar Reserva
       </v-btn>
     </v-card-actions>
   </v-card>
+
+  <!-- Payment Simulation Modal -->
+  <v-dialog v-model="showPaymentModal" max-width="500" persistent>
+    <v-card class="rounded-xl">
+      <v-card-title class="bg-primary text-white pa-4 d-flex align-center">
+        <v-icon icon="mdi-credit-card-outline" class="mr-2"></v-icon>
+        Método de Pago
+      </v-card-title>
+      
+      <v-card-text class="pa-6" v-if="!processingPayment">
+        <p class="text-body-1 mb-4">Selecciona cómo deseas pagar el total de <strong>${{ booking.price.toFixed(2) }}</strong>:</p>
+        
+        <v-radio-group v-model="selectedPaymentMethod">
+          <v-radio value="transferencia" color="primary">
+            <template v-slot:label>
+              <div class="d-flex align-center">
+                <v-icon icon="mdi-credit-card" class="mr-2"></v-icon>
+                Tarjeta de Crédito / Débito (Stripe)
+              </div>
+            </template>
+          </v-radio>
+          <v-radio value="efectivo" color="primary">
+            <template v-slot:label>
+              <div class="d-flex align-center">
+                <v-icon icon="mdi-cash" class="mr-2"></v-icon>
+                Efectivo al finalizar el servicio
+              </div>
+            </template>
+          </v-radio>
+        </v-radio-group>
+      </v-card-text>
+
+      <v-card-text class="pa-8 text-center" v-else>
+        <v-progress-circular indeterminate color="primary" size="64" class="mb-4"></v-progress-circular>
+        <h3 class="text-h6 mb-2" v-if="selectedPaymentMethod === 'transferencia'">Conectando con Stripe...</h3>
+        <h3 class="text-h6 mb-2" v-else>Registrando pago en efectivo...</h3>
+        <p class="text-medium-emphasis">Por favor no cierres esta ventana.</p>
+      </v-card-text>
+
+      <v-card-actions class="pa-4 bg-surface" v-if="!processingPayment">
+        <v-btn variant="text" @click="showPaymentModal = false">Cancelar</v-btn>
+        <v-spacer></v-spacer>
+        <v-btn color="primary" variant="flat" @click="simulatePaymentAndSubmit">
+          {{ selectedPaymentMethod === 'transferencia' ? 'Pagar con Stripe' : 'Confirmar Reserva' }}
+        </v-btn>
+      </v-card-actions>
+    </v-card>
+  </v-dialog>
 </template>
 
 <script setup lang="ts">
@@ -141,6 +189,11 @@ onMounted(() => {
 const isValid = ref(false)
 const loading = ref(false)
 
+// Payment simulation state
+const showPaymentModal = ref(false)
+const selectedPaymentMethod = ref('transferencia')
+const processingPayment = ref(false)
+
 const emit = defineEmits(['save'])
 
 const serviceTypes = [
@@ -165,14 +218,14 @@ const booking = ref<ServiceBooking>({
   bookingDate: '',
   endTime: '',
   isHomeVisit: true,
-  price: 0, // Starts at 0, updated by provider rates
+  price: 0,
   notes: '',
   city: 'Bogotá',
   address: '',
   latitude: 4.6097,
   longitude: -74.0817,
   petId: pets.value.length > 0 ? pets.value[0].id || 0 : 0,
-  ownerId: '', // To be filled by backend if modified, or left empty
+  ownerId: '', 
   providerId: '',
   promotionCode: ''
 })
@@ -182,7 +235,7 @@ watch([() => booking.value.providerId, selectedDate], async ([newProviderId, new
     try {
       availableSlots.value = await getAvailableSlots(newProviderId, newDate)
       if (!availableSlots.value.includes(selectedTime.value)) {
-        selectedTime.value = '' // Reset if current selection is no longer available
+        selectedTime.value = ''
       }
     } catch (e) {
       console.error('Failed to load slots', e)
@@ -203,7 +256,7 @@ watch([() => booking.value.providerId, () => booking.value.type], async ([newPro
       if (specificRate) {
         booking.value.price = specificRate.rate;
       } else {
-        booking.value.price = 0; // The provider hasn't set a rate, so we set it to 0 and the backend will reject it, or we could block submit here.
+        booking.value.price = 0; 
       }
     } catch (e) {
       console.error('Failed to load provider rates', e);
@@ -214,7 +267,7 @@ watch([() => booking.value.providerId, () => booking.value.type], async ([newPro
   }
 })
 
-const submitBooking = async () => {
+const openPaymentSimulation = () => {
   if (booking.value.price === 0) {
     alert("El proveedor seleccionado no ha configurado una tarifa para este servicio o no lo ofrece.");
     return;
@@ -225,14 +278,29 @@ const submitBooking = async () => {
     return
   }
 
+  showPaymentModal.value = true
+}
+
+const simulatePaymentAndSubmit = () => {
+  processingPayment.value = true;
+  
   // Combine Date and Time
   const startDateTime = new Date(`${selectedDate.value}T${selectedTime.value}:00`)
-  // EndTime is 1 hour later
   const endDateTime = new Date(startDateTime.getTime() + 60 * 60 * 1000)
 
   booking.value.bookingDate = startDateTime.toISOString()
   booking.value.endTime = endDateTime.toISOString()
 
-  emit('save', booking.value)
+  // Simular la carga de un token de Stripe o registro en efectivo
+  setTimeout(() => {
+    // Si fuera Stripe real, aquí obtendríamos un token de tarjeta
+    // booking.value.paymentToken = 'tok_visa_fake';
+    
+    emit('save', booking.value)
+    
+    // Reset modal state
+    processingPayment.value = false
+    showPaymentModal.value = false
+  }, 2000)
 }
 </script>
