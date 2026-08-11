@@ -13,24 +13,24 @@ export default defineConfig({
   server: {
     port: 3000,
     proxy: {
-      // Proxying API requests to the local .NET backend
+      // Proxying API requests to the local API Gateway
       '/api': {
-        target: 'http://localhost:5206',
+        target: 'http://localhost:5000',
         changeOrigin: true,
         secure: false // Since it's a local self-signed cert
       },
       '/register': {
-        target: 'http://localhost:5206',
+        target: 'http://localhost:5000',
         changeOrigin: true,
         secure: false
       },
       '/login': {
-        target: 'http://localhost:5206',
+        target: 'http://localhost:5000',
         changeOrigin: true,
         secure: false
       },
       '/uploads': {
-        target: 'http://localhost:5206',
+        target: 'http://localhost:5000',
         changeOrigin: true,
         secure: false
       }
