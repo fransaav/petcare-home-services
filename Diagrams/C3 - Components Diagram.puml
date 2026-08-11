@@ -1,7 +1,7 @@
 @startuml
 !include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
 
-title Component Diagram (Level 3) - PetCare Distributed Architecture (Sesión VII)
+title Component Diagram (Level 3) - PetCare Distributed Architecture (Sesión VIII - CQRS)
 
 ' Containers and External Systems
 Container(web_app, "Web Application (SPA)", "Vue 3", "Client application that consumes the API.")
@@ -37,8 +37,9 @@ Container_Boundary(api, "Core Backend (Monolith)") {
             Component(providersDb, "ProvidersDbContext", "EF Core", "Schema: providers")
         }
         
-        Boundary(mBooking, "Booking Management") {
-            Component(bookingLogic, "Booking Module", ".NET Class Library", "Domain & Application logic for Service Bookings.")
+        Boundary(mBooking, "Booking Management (CQRS)") {
+            Component(bookingCommands, "Booking Commands & Events", "MediatR / MassTransit", "Handles state mutations and async events.")
+            Component(bookingQueries, "Booking Queries", "MediatR Handlers", "Handles read models with EF Core AsNoTracking.")
             Component(bookingDb, "BookingDbContext", "EF Core", "Schema: booking")
         }
         
@@ -67,7 +68,8 @@ Rel_D(apiGateway, billingApiHost, "Routes to", "HTTP")
 Rel_D(apiHost, identityLogic, "Delegates to")
 Rel_D(apiHost, petsLogic, "Delegates to")
 Rel_D(apiHost, providersLogic, "Delegates to")
-Rel_D(apiHost, bookingLogic, "Delegates to")
+Rel_D(apiHost, bookingCommands, "Sends Commands to")
+Rel_D(apiHost, bookingQueries, "Sends Queries to")
 Rel_D(apiHost, promotionsLogic, "Delegates to")
 
 Rel_D(billingApiHost, billingLogic, "Delegates to")
@@ -78,7 +80,8 @@ Rel_D(billingDbContext, billing_db, "TCP", "Logical DB")
 Rel_D(identityLogic, identityDb, "Reads/Writes")
 Rel_D(petsLogic, petsDb, "Reads/Writes")
 Rel_D(providersLogic, providersDb, "Reads/Writes")
-Rel_D(bookingLogic, bookingDb, "Reads/Writes")
+Rel_D(bookingCommands, bookingDb, "Writes")
+Rel_D(bookingQueries, bookingDb, "Reads")
 Rel_D(promotionsLogic, promotionsDb, "Reads/Writes")
 
 ' DbContexts to Physical Database (Isolated Schemas)
@@ -90,11 +93,11 @@ Rel_D(promotionsDb, db, "TCP", "Schema: promotions")
 
 ' Integrations
 Rel_D(billingLogic, paymentGateway, "Sends transactions", "API")
-Rel_D(bookingLogic, notificationService, "Triggers", "API")
+Rel_D(bookingCommands, notificationService, "Triggers", "API")
 
 ' Asynchronous Events (Saga Orchestration)
-Rel_R(bookingLogic, msgBroker, "Publishes [BookingCreatedEvent]\nPublishes [BookingConfirmedEvent/CancelledEvent]", "AMQP")
-Rel_L(msgBroker, bookingLogic, "Consumes [BookingConfirmedEvent/CancelledEvent]", "AMQP")
+Rel_R(bookingCommands, msgBroker, "Publishes [BookingCreatedEvent]\nPublishes [BookingConfirmedEvent/CancelledEvent]", "AMQP")
+Rel_L(msgBroker, bookingCommands, "Consumes [BookingConfirmedEvent/CancelledEvent]", "AMQP")
 
 Rel_R(msgBroker, billingLogic, "Sends [ProcessPaymentCommand / RefundPaymentCommand]", "AMQP")
 Rel_L(billingLogic, msgBroker, "Publishes [PaymentProcessedEvent / PaymentFailedEvent]", "AMQP")

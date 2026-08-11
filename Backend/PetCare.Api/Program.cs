@@ -29,8 +29,12 @@ builder.Services.AddIdentityApiEndpoints<ApplicationUser>()
     .AddEntityFrameworkStores<IdentityModuleDbContext>();
 
 // If Interfaces exist, we can register them. If they were deleted, we should remove these registrations.
-// But for now, we leave them out since the Core project was cleared of Interfaces? Wait. Let me just register AddControllers.
 builder.Services.AddControllers();
+
+builder.Services.AddMediatR(cfg => {
+    cfg.RegisterServicesFromAssembly(typeof(Program).Assembly);
+    cfg.RegisterServicesFromAssembly(typeof(PetCare.Modules.Booking.Application.Commands.CreateServiceBookingCommand).Assembly);
+});
 
 builder.Services.AddMassTransit(x =>
 {

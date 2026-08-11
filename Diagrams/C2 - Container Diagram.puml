@@ -1,7 +1,7 @@
 @startuml
 !include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
 
-title Container Diagram (Level 2) - Pet Care Services (Modular Monolith)
+title Container Diagram (Level 2) - Pet Care Services (Cloud-Native Operations & CQRS)
 
 ' Actors
 Person(customer, "Customer", "Pet owner. Looks for services and pays.")
@@ -13,7 +13,7 @@ System_Boundary(petcare, "Pet Care Services System") {
     
     Container(api_gateway, "API Gateway", "YARP, .NET", "Single entry point for all API requests. Routes requests to the appropriate backend service.")
 
-    Container(api, "Core Backend (Monolith)", ".NET 10, C#", "Provides Pet Care endpoints (Booking, Pets, Providers, Promotions).")
+    Container(api, "Core Backend (Monolith)", ".NET 10, C#, MediatR", "Provides Pet Care endpoints using CQRS (Booking, Pets, Providers, Promotions).")
     ContainerDb(db, "Core Database", "Microsoft SQL Server", "Stores information for the Core Monolith.")
     
     Container(billing_api, "Billing Microservice", ".NET 10, C#", "Independent service for payment processing and billing.")

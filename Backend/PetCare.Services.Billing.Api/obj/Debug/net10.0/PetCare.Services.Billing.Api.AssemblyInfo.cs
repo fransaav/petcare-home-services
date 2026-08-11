@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PetCare.Services.Billing.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fdffb495ae4bd2b0835f2cf17533df9e6062c476")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6f107c4f30737534345c20b0f5c71354db846017")]
 [assembly: System.Reflection.AssemblyProductAttribute("PetCare.Services.Billing.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PetCare.Services.Billing.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

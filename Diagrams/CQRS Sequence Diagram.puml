@@ -1,0 +1,72 @@
+@startuml
+title Sequence Diagram - CQRS Flow (Booking Module)
+
+actor "Cliente / Web App" as Client
+participant "API Gateway\n(YARP)" as Gateway
+participant "ServiceBookings\nController" as Controller
+participant "MediatR\n(Message Bus Interno)" as Mediator
+
+box "Read Model (Queries)" #E3F2FD
+participant "GetServiceBookings\nQueryHandler" as QueryHandler
+end box
+
+box "Write Model (Commands)" #FFF3E0
+participant "CreateServiceBooking\nCommandHandler" as CommandHandler
+end box
+
+database "BookingDbContext\n(SQL Server)" as DB
+queue "RabbitMQ\n(MassTransit)" as Broker
+
+== Flujo de Lectura (Query) ==
+Client -> Gateway: GET /api/servicebookings
+Gateway -> Controller: Enruta petición GET
+Controller -> Mediator: Send(GetServiceBookingsQuery)
+activate Mediator
+Mediator -> QueryHandler: Enruta a Handler
+activate QueryHandler
+QueryHandler -> DB: Consultar (AsNoTracking)
+activate DB
+DB --> QueryHandler: Datos crudos
+deactivate DB
+QueryHandler -> QueryHandler: Mapeo a DTO (ServiceBookingResponseDto)
+QueryHandler --> Mediator: IEnumerable<ServiceBookingResponseDto>
+deactivate QueryHandler
+Mediator --> Controller: Resultado de la consulta
+deactivate Mediator
+Controller --> Gateway: HTTP 200 OK (JSON)
+Gateway --> Client: Muestra lista de reservas
+
+|||
+
+== Flujo de Escritura (Command) ==
+Client -> Gateway: POST /api/servicebookings (JSON)
+Gateway -> Controller: Enruta petición POST
+Controller -> Mediator: Send(CreateServiceBookingCommand)
+activate Mediator
+Mediator -> CommandHandler: Enruta a Handler
+activate CommandHandler
+
+CommandHandler -> DB: Verifica cruces de horarios y reglas
+activate DB
+DB --> CommandHandler: Resultado validación
+deactivate DB
+
+CommandHandler -> CommandHandler: Aplica lógica de negocio y promociones
+CommandHandler -> DB: Crea Reserva y SaveChanges()
+activate DB
+DB --> CommandHandler: Transacción Exitosa
+deactivate DB
+
+CommandHandler -> Broker: Publish(BookingCreatedEvent)
+activate Broker
+Broker --> CommandHandler: ACK
+deactivate Broker
+
+CommandHandler --> Mediator: ServiceBookingResponseDto (Creada)
+deactivate CommandHandler
+Mediator --> Controller: Resultado de la creación
+deactivate Mediator
+Controller --> Gateway: HTTP 201 Created
+Gateway --> Client: Muestra reserva confirmada
+
+@enduml
