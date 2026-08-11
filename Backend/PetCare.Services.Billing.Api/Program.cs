@@ -57,7 +57,8 @@ public class CustomEndpointNameFormatter : KebabCaseEndpointNameFormatter
     public override string Consumer<T>()
     {
         var name = base.Consumer<T>();
-        return name.Replace("-event", "-queue");
+        name = name.Replace("-command", "").Replace("-event", "");
+        return name + "-queue";
     }
 }
 

@@ -9,6 +9,8 @@ using PetCare.Modules.Booking.Infrastructure;
 using PetCare.Modules.Promotions.Infrastructure;
 using PetCare.BuildingBlocks.Enums;
 using MassTransit;
+using PetCare.Core.Interfaces;
+using PetCare.Infrastructure.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -31,6 +33,10 @@ builder.Services.AddIdentityApiEndpoints<ApplicationUser>()
 // If Interfaces exist, we can register them. If they were deleted, we should remove these registrations.
 builder.Services.AddControllers();
 
+builder.Services.AddTransient<INotificationService, DummyNotificationService>();
+builder.Services.AddTransient<IFileStorageService, LocalFileStorageService>();
+builder.Services.AddTransient<IPaymentGatewayService, DummyPaymentGatewayService>();
+
 builder.Services.AddMediatR(cfg => {
     cfg.RegisterServicesFromAssembly(typeof(Program).Assembly);
     cfg.RegisterServicesFromAssembly(typeof(PetCare.Modules.Booking.Application.Commands.CreateServiceBookingCommand).Assembly);
@@ -38,6 +44,7 @@ builder.Services.AddMediatR(cfg => {
 
 builder.Services.AddMassTransit(x =>
 {
+    // Set Formatter so all queues end in -queue instead of -event or -command
     x.SetEndpointNameFormatter(new CustomEndpointNameFormatter());
 
     // Register consumers
@@ -55,7 +62,8 @@ builder.Services.AddMassTransit(x =>
 
     x.UsingRabbitMq((context, cfg) =>
     {
-        cfg.Host("localhost", "/", h =>
+        var rabbitMqHost = builder.Configuration.GetValue<string>("RabbitMq:Host") ?? "rabbitmq";
+        cfg.Host(rabbitMqHost, "/", h =>
         {
             h.Username("guest");
             h.Password("guest");
@@ -89,6 +97,21 @@ app.MapIdentityApi<ApplicationUser>();
 
 using (var scope = app.Services.CreateScope())
 {
+    var identityContext = scope.ServiceProvider.GetRequiredService<IdentityModuleDbContext>();
+    identityContext.Database.Migrate();
+
+    var petsContext = scope.ServiceProvider.GetRequiredService<PetsModuleDbContext>();
+    petsContext.Database.Migrate();
+
+    var providersContext = scope.ServiceProvider.GetRequiredService<ProvidersModuleDbContext>();
+    providersContext.Database.Migrate();
+
+    var bookingContext = scope.ServiceProvider.GetRequiredService<BookingModuleDbContext>();
+    bookingContext.Database.Migrate();
+
+    var promotionsContext = scope.ServiceProvider.GetRequiredService<PromotionsModuleDbContext>();
+    promotionsContext.Database.Migrate();
+
     var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
     string[] roleNames = { "Dueño", "Proveedor", "Administrador" };
     foreach (var roleName in roleNames)
@@ -133,7 +156,7 @@ public class CustomEndpointNameFormatter : KebabCaseEndpointNameFormatter
     public override string Consumer<T>()
     {
         var name = base.Consumer<T>();
-        return name.Replace("-event", "-queue");
+        name = name.Replace("-command", "").Replace("-event", "");
+        return name + "-queue";
     }
 }
-
