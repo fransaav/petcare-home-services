@@ -19,5 +19,43 @@ services:
       - "5672:5672"
       - "15672:15672"
 
+  petcare_monolith:
+    build:
+      context: .
+      dockerfile: PetCare.Api/Dockerfile
+    container_name: petcare_monolith
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Server=sqldb;Database=PetCareDb;User Id=sa;Password=PetCare_Password123!;TrustServerCertificate=True
+    depends_on:
+      - sqldb
+      - rabbitmq
+
+  petcare_billing:
+    build:
+      context: .
+      dockerfile: PetCare.Services.Billing.Api/Dockerfile
+    container_name: petcare_billing
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__BillingConnection=Server=sqldb;Database=PetCare_BillingDb;User Id=sa;Password=PetCare_Password123!;TrustServerCertificate=True
+      - RabbitMq__Host=rabbitmq
+    depends_on:
+      - sqldb
+      - rabbitmq
+
+  api_gateway:
+    build:
+      context: .
+      dockerfile: PetCare.ApiGateway/Dockerfile
+    container_name: petcare_api_gateway
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+    ports:
+      - "5000:8080"
+    depends_on:
+      - petcare_monolith
+      - petcare_billing
+
 volumes:
   sqlvolume:

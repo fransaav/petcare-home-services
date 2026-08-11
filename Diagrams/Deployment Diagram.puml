@@ -1,0 +1,46 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Deployment.puml
+
+title Deployment Diagram - PetCare Docker Compose (Sesión VII)
+
+Deployment_Node(dev_machine, "Development Environment", "Docker Engine") {
+    
+    Deployment_Node(docker_compose, "Docker Compose Network", "bridge: petcare-net") {
+        
+        Deployment_Node(api_gateway_node, "API Gateway Node", "Docker Container") {
+            Container(api_gateway, "API Gateway", "YARP, .NET", "Listens on host port 5000 and routes traffic")
+        }
+
+        Deployment_Node(monolith_node, "Monolith Node", "Docker Container") {
+            Container(api_monolith, "Core Backend", ".NET 10", "Handles core PetCare operations")
+        }
+
+        Deployment_Node(billing_node, "Billing Node", "Docker Container") {
+            Container(api_billing, "Billing Microservice", ".NET 10", "Handles payments")
+        }
+
+        Deployment_Node(rabbitmq_node, "Message Broker Node", "Docker Container") {
+            ContainerQueue(rabbitmq, "RabbitMQ", "AMQP", "Event bus for saga orchestration")
+        }
+
+        Deployment_Node(sql_node, "Database Node", "Docker Container") {
+            ContainerDb(sqldb, "SQL Server", "MSSQL 2022", "Hosts PetCareDb and PetCare_BillingDb")
+        }
+    }
+}
+
+' External
+System_Ext(client, "Web/Mobile Client", "Makes requests via HTTP")
+
+Rel(client, api_gateway, "Makes API calls to [localhost:5000]", "HTTPS")
+Rel(api_gateway, api_monolith, "Routes to [petcare_monolith:8080]", "HTTP")
+Rel(api_gateway, api_billing, "Routes to [petcare_billing:8080]", "HTTP")
+
+Rel(api_monolith, rabbitmq, "Publishes/Subscribes", "AMQP")
+Rel(api_billing, rabbitmq, "Publishes/Subscribes", "AMQP")
+
+Rel(api_monolith, sqldb, "Reads/Writes [PetCareDb]", "TCP/1433")
+Rel(api_billing, sqldb, "Reads/Writes [PetCare_BillingDb]", "TCP/1433")
+
+SHOW_LEGEND()
+@enduml

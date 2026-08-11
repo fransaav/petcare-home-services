@@ -1,7 +1,7 @@
 @startuml
 !include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
 
-title Component Diagram (Level 3) - PetCare Distributed Architecture (Sesión VI)
+title Component Diagram (Level 3) - PetCare Distributed Architecture (Sesión VII)
 
 ' Containers and External Systems
 Container(web_app, "Web Application (SPA)", "Vue 3", "Client application that consumes the API.")
@@ -11,6 +11,9 @@ ContainerQueue(msgBroker, "Event Bus", "RabbitMQ / MassTransit", "Handles async 
 
 System_Ext(paymentGateway, "Payment Gateway", "Stripe")
 System_Ext(notificationService, "Notifications", "SendGrid")
+
+Container(apiGateway, "API Gateway", "YARP, ASP.NET Core", "Entry point that routes incoming requests to the appropriate backend service.")
+
 
 ' Modular Monolith Boundary
 Container_Boundary(api, "Core Backend (Monolith)") {
@@ -53,9 +56,12 @@ Container_Boundary(billingApiContainer, "Billing Microservice") {
     Component(billingDbContext, "BillingModuleDbContext", "EF Core", "Connected to PetCare_BillingDb.")
 }
 
-' Relationships - Client to API
-Rel_D(web_app, apiHost, "Calls", "JSON/HTTPS")
-Rel_D(web_app, billingApiHost, "Calls", "JSON/HTTPS")
+' Relationships - Client to API Gateway
+Rel_D(web_app, apiGateway, "Calls", "JSON/HTTPS")
+
+' API Gateway routes to Backends
+Rel_D(apiGateway, apiHost, "Routes to", "HTTP")
+Rel_D(apiGateway, billingApiHost, "Routes to", "HTTP")
 
 ' API Host delegates to Modules
 Rel_D(apiHost, identityLogic, "Delegates to")

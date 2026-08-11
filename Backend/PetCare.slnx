@@ -10,4 +10,5 @@
   <Project Path="PetCare.Services.Billing.Api/PetCare.Services.Billing.Api.csproj" />
   <Project Path="PetCare.Modules/Promotions/PetCare.Modules.Promotions.csproj" />
   <Project Path="PetCare.BuildingBlocks/PetCare.BuildingBlocks.csproj" />
+  <Project Path="PetCare.ApiGateway/PetCare.ApiGateway.csproj" />
 </Solution>
