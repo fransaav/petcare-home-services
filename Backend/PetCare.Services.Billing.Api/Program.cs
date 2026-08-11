@@ -46,6 +46,12 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.MapControllers();
 
+using (var scope = app.Services.CreateScope())
+{
+    var context = scope.ServiceProvider.GetRequiredService<BillingModuleDbContext>();
+    context.Database.Migrate();
+}
+
 app.Run();
 
 public class CustomEndpointNameFormatter : KebabCaseEndpointNameFormatter

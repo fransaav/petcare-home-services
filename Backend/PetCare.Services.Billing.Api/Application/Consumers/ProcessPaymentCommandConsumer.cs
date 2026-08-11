@@ -14,7 +14,14 @@ public class ProcessPaymentCommandConsumer : IConsumer<ProcessPaymentCommand>
         // Simulate payment processing (e.g., Stripe, PayPal)
         await Task.Delay(500); // Adding slightly more delay for realism
         
-        // Simular un fallo SIEMPRE para demostrar la compensación de la Saga y el rechazo del pago
-        await context.Publish(new PaymentFailedEvent(command.CorrelationId, "Simulated Insufficient Funds"));
+        // Simular un fallo aleatorio (50% de probabilidad) para demostrar la compensación de la Saga
+        if (new System.Random().Next(0, 2) == 0)
+        {
+            await context.Publish(new PaymentFailedEvent(command.CorrelationId, "Simulated Insufficient Funds"));
+        }
+        else
+        {
+            await context.Publish(new PaymentProcessedEvent(command.CorrelationId));
+        }
     }
 }
